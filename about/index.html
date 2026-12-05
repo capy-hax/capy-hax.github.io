@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A blog dedicated to professional growth">
+  <meta name="keywords"  content="">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="About - Capyhax Blogs">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="A blog dedicated to professional growth">
+  
+  <meta property="og:image" content="https://capy-hax.github.io/img/Main-CapyhaxLogo.jpg">
+  <meta property="og:url" content="https://capy-hax.github.io/about/">
+  <meta property="og:site_name" content="Capyhax Blogs">
+
+  <!-- Card shown when a link is shared on X / Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://capy-hax.github.io/img/Main-CapyhaxLogo.jpg">
+
+  <title>About - Capyhax Blogs</title>
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/pwa/manifest.json">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="/img/favicon.svg">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://capy-hax.github.io/about/"><!-- Bootstrap Core CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.2/dist/css/bootstrap.min.css">
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,500"/>
+
+  <!-- Custom Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.12.1/css/all.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Font Awesome Animation -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome-animation@0.2.1/dist/font-awesome-animation.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/gungnir.css">
+
+  <!-- ga & ba script hoook -->
+  <script></script><!-- I have compressed all js dependencies into `lib.min.js` using jsDelivr -->
+  <script src="/js/lib.min.js"></script>
+</head>
+
+
+  <!-- hack iOS CSS :active style -->
+  <body ontouchstart="">
+    <!-- menu button -->
+    <div class="menu-btn-container">
+  <div class="menu-btn-wrapper">
+    <div class="menu-btn">
+      <div class="menu-btn-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="menu-text"></div>
+      <svg class="menu-svg">
+        <circle class="menu-border" cx="50%" cy="50%" r="48%"></circle>
+      </svg>
+    </div>
+    <div class="menu-btn-child-wrapper">
+      <div class="menu-btn-child" id="menu-theme-btn">
+        <span class="fa icon-theme"></span>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('bottom')">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('top')">
+        <i class="fas fa-chevron-up"></i>
+      </div>
+      
+      <div class="menu-btn-child" id="menu-navbar-btn">
+        <i class="far fa-window-restore"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  // open menu
+  $(".menu-btn").click(function () {
+    $(".menu-btn-container").toggleClass("open");
+  });
+
+  // open navbar
+  $("#menu-navbar-btn").click(function () {
+    mobileNavToggle();
+  });
+
+  // open catalog
+  $("#menu-toc-btn").click(function () {
+    $(".side-catalog").toggleClass("open");
+  });
+
+  // set theme icon in menu
+  function setThemeIcon(newTheme) {
+    const icons = {
+      light: '"\\f185"',
+      dark: '"\\f186"',
+      sepia: '"\\f0f4"',
+    };
+    $("#menu-theme-btn").append(
+      "<style>.icon-theme:before{content:" + icons[newTheme] + "}</style>"
+    );
+  }
+
+  function toggleTheme() {
+    const themes = ["light", "dark", "sepia"];
+    // get current theme
+    const currentTheme = window.__theme;
+    const currentIndex = themes.indexOf(currentTheme);
+    // set next theme
+    const nextIndex = (currentIndex + 1) % themes.length;
+    const nextTheme = themes[nextIndex];
+    window.__setPreferredTheme(nextTheme);
+    setThemeIcon(nextTheme);
+  }
+
+  // change theme
+  $("#menu-theme-btn").click(function () {
+    toggleTheme();
+  });
+</script>
+
+
+    <div class="main-container">
+      <!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top invert">
+
+  <div class="container-fluid">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header page-scroll">
+      <!-- navbar toggle for old mobile menu button (by Hux) -->
+      <!-- <button type="button" class="navbar-toggle">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button> -->
+      <a class="navbar-brand" href="/">$ cd /home/</a>
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div id="huxblog_navbar">
+      <div class="navbar-collapse">
+        <ul class="nav navbar-nav navbar-right">
+          
+          <li>
+            
+            <a href="/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-home fa-lg faa-wrench"></i>
+              
+              Home
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-user fa-lg faa-wrench"></i>
+              
+              profile
+            </a>
+            
+            <ul class="sub-menu">
+              
+              <li>
+                <a href="/about/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                About
+                </a>
+              </li>
+              
+              <li>
+                <a href="/projects/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                Projects
+                </a>
+              </li>
+              
+            </ul>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/archive/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-folder fa-lg faa-wrench"></i>
+              
+              Archive
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/links/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-link fa-lg faa-wrench"></i>
+              
+              Links
+            </a>
+            
+          </li>
+          
+
+          <li>
+            <a id="search-btn" class="faa-parent animated-hover">
+              <i class="fas fa-search fa-lg faa-wrench"></i> Search
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- /.navbar-collapse -->
+  </div>
+  <!-- /.container -->
+</nav>
+
+<!-- Old Mobile Navbar Script (By Hux) -->
+<!-- <script>
+  // Drop Bootstarp low-performance Navbar
+  // Use customize navbar with high-quality material design animation
+  // in high-perf jank-free CSS3 implementation
+  var $body   = document.body;
+  var $toggle = document.querySelector(".navbar-toggle");
+  var $navbar = document.querySelector("#huxblog_navbar");
+  var $collapse = document.querySelector(".navbar-collapse");
+
+  var __HuxNav__ = {
+    close: function() {
+      $navbar.className = " ";
+      // wait until animation end.
+      setTimeout(function() {
+        // prevent frequently toggle
+        if($navbar.className.indexOf("in") < 0) {
+          $collapse.style.height = "0px"
+        }
+      },400)
+    },
+    open: function() {
+      $collapse.style.height = "auto"
+      $navbar.className += " in";
+    }
+  }
+
+  // Bind Event
+  $toggle.addEventListener("click", function(e) {
+    if ($navbar.className.indexOf("in") > 0) {
+      __HuxNav__.close()
+    } else {
+      __HuxNav__.open()
+    }
+  })
+
+  /**
+    * Since Fastclick is used to delegate "touchstart" globally
+    * to hack 300ms delay in iOS by performing a fake "click",
+    * Using "e.stopPropagation" to stop "touchstart" event from
+    * $toggle/$collapse will break global delegation.
+    *
+    * Instead, we use a "e.target" filter to prevent handler
+    * added to document close HuxNav.
+    *
+    * Also, we use "click" instead of "touchstart" as compromise
+    */
+  document.addEventListener("click", function(e){
+    if(e.target == $toggle) return;
+    if(e.target.className == "icon-bar") return;
+    __HuxNav__.close();
+  })
+</script> -->
+
+
+      <div class="about-page">
+  <!-- the blank is used to replace intro-header -->
+  <div class="about-blank"></div>
+
+  <div class="container about-header">
+  <div class="row about-header__content">
+    <div class="about-header-basic col-md-4">
+      <div class = "photo-container">
+        <img src = "/img/about.jpg">
+      </div>
+      <h3 class="about-title">Capyhax</h3>
+      <p class="also-called">Peace and Quiet</p>
+
+      <div class="social-info">
+        
+        <div class="social-link">
+          <a
+            href="https://github.com/capy-hax"
+            target="_blank"
+          >
+            <i class="fab fa-github fa-2x"></i>
+          </a>
+        </div>
+        
+
+        
+
+        
+        <div class="social-link">
+          <a
+            href="https://www.linkedin.com/in/maclteration"
+            target="_blank"
+          >
+            <i class="fab fa-linkedin fa-2x"></i>
+          </a>
+        </div>
+        
+
+        
+
+        
+
+        
+
+        
+    </div>
+  </div>
+
+  <div class="about-header-info col-md-8">
+    <h3 class="about-title">Biography</h3>
+    <div class="biography">
+      
+      <p>Just a capybara navigating and wandering the world, searching for its purpose. Currently interested in cybersecurity research and security engineering. I spend my days executing standard <s>human</s> operations, my afternoons exploring new concepts, and my nights absorbing as much reading material as I can.</p>
+
+    </div>
+
+    <div class="personal-information">
+      <div class="row">
+        <div class="col-md-5 interests">
+          <p class="title">Interests</p>
+          <ul>
+            
+            <li><p class="interest-title">Coffee</p></li>
+            
+            <li><p class="interest-title">Cats</p></li>
+            
+            <li><p class="interest-title"><s>Video Games</s></p></li>
+            
+          </ul>
+        </div>
+        <div class="col-md-7 education">
+            <p class="title">Education</p>
+            <ul>
+              
+              <li>
+                <p class="edu-degree">BS in Computer Science, 2024</p>
+                <p class="edu-school">New Era University</p>
+              </li>
+              
+              <li>
+                <p class="edu-degree">Cyber Defense & Threat Hunting, 2024</p>
+                <p class="edu-school">GuideM</p>
+              </li>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Publication Section -->
+  
+
+  <!-- Experience Section -->
+  
+    <div class="section work-experience">
+  <h3 class="about-title">Experience</h3>
+  <div class="row">
+    <div class="col-lg-64 col-lg-offset-0">
+      <ul class="timeline">
+        
+        <li >
+          <div class="timeline-image">
+            <img class="img-circle img-responsive" src="/img/experience/SOC_Analyst.jpg">
+          </div>
+          <div class="timeline-panel">
+            <div class="timeline-heading">
+              <p class="time">2026.1 - 2026.6</p>
+              <p class="institution">Confidential</p>
+              <p class="job">Security Operations Center (SOC) Analyst</p>
+            </div>
+            <div class="timeline-body">
+              <p class="job-description"><ul>
+  <li>Still dipping my paws into the hot springs to see how the water feels…</li>
+</ul>
+</p>
+            </div>
+          </div>
+        </li>
+        
+        <li >
+          <div class="timeline-image">
+            <img class="img-circle img-responsive" src="/img/experience/Associate_CyberSecurity_Engineer.jpg">
+          </div>
+          <div class="timeline-panel">
+            <div class="timeline-heading">
+              <p class="time">2025.5 - 2025.12</p>
+              <p class="institution">Confidential</p>
+              <p class="job">Associate Cybersecurity Engineer</p>
+            </div>
+            <div class="timeline-body">
+              <p class="job-description"><ul>
+  <li>
+    <p>Juggling through a chaotic mix of security incidents, user provisioning, and tech deployments. Served as a “tech-to-human” translator to make sure clients actually understood what we were fixing.</p>
+  </li>
+  <li>
+    <p>Learned different Cybersecurity tool stacks and even wrote some survival guides (runbooks) for them! Leveled up my stats with CompTIA Network+ and CySA+ certifications.</p>
+  </li>
+  <li>
+    <p>Poked for digital potholes (Vulnerability Scan) and passed the report to the Threat Intel Team. I also knocked out side-quests for almost every guild in the realm, from Platform Ops, Platform Architecture, Platform Deployment, Detection Engineering, DFIR and SOC.</p>
+  </li>
+</ul>
+</p>
+            </div>
+          </div>
+        </li>
+        
+        <li >
+          <div class="timeline-image">
+            <img class="img-circle img-responsive" src="/img/experience/CyberThreatIntelligence.jpg">
+          </div>
+          <div class="timeline-panel">
+            <div class="timeline-heading">
+              <p class="time">2024.6 - 2025.5</p>
+              <p class="institution">SMART Telecommunications</p>
+              <p class="job">Cyber Threat Intelligence (CTI)</p>
+            </div>
+            <div class="timeline-body">
+              <p class="job-description"><ul>
+  <li>
+    <p>Spilled the tea on Threat Actor TTPs for the Investigation Team, and acted as a backup detective.</p>
+  </li>
+  <li>
+    <p>Introduced the Threat Hunting safari and drew up process maps, wrote survival guides (playbooks), and lurked around the “Dark” and “Deep” waters for important intel.</p>
+  </li>
+  <li>
+    <p>Designed custom Capture-the-Flag (CTF) to torment—I mean, train the interns and the Incident Response Squad, successfully leveling up their threat detection and incident response stats.</p>
+  </li>
+</ul>
+</p>
+            </div>
+          </div>
+        </li>
+        
+        <li >
+          <div class="timeline-image">
+            <img class="img-circle img-responsive" src="/img/experience/Associate_CollegeProfessor.jpg">
+          </div>
+          <div class="timeline-panel">
+            <div class="timeline-heading">
+              <p class="time">2024.10 - 2026.6</p>
+              <p class="institution">New Era University</p>
+              <p class="job">Associate College Professor (Part-Time)</p>
+            </div>
+            <div class="timeline-body">
+              <p class="job-description"><ul>
+  <li>Designed custom laboratories and course materials to bridge the gap between boring theory and actual security application. Dropped knowledge bombs on Fundamentals of Networking, Information Assurance, and Cyber Foundations, leveling up a diverse crew of fresh spawns and senior operatives.</li>
+</ul>
+</p>
+            </div>
+          </div>
+        </li>
+        
+        <li >
+          <div class="timeline-image">
+            <img class="img-circle img-responsive" src="/img/experience/Intern.jpg">
+          </div>
+          <div class="timeline-panel">
+            <div class="timeline-heading">
+              <p class="time">2023.7 - 2023.12</p>
+              <p class="institution">Trend Micro</p>
+              <p class="job">Global Infrastructure Services (Internship)</p>
+            </div>
+            <div class="timeline-body">
+              <p class="job-description"><ul>
+  <li>
+    <p>Kept the digital waters calm by monitoring network health, while taming wild tickets before they could multiply.</p>
+  </li>
+  <li>
+    <p>Handed out (and revoked) digital passes via Active Directory provisioning and kept machines healthy by patching them up.</p>
+  </li>
+</ul>
+</p>
+            </div>
+          </div>
+        </li>
+        
+
+        <li class="timeline-inverted">
+          <div class="timeline-image">
+            <img class="img-circle img-responsive" src="/img/about.jpg">
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 时间轴上浮效果
+  window.sr = ScrollReveal();
+  sr.reveal(".timeline-panel", {
+    duration: 500,
+    distance: "80px"
+  });
+  sr.reveal(".timeline-image", {
+    duration: 500,
+    distance: "80px"
+  });
+</script>
+
+  
+
+  <!-- Projects Section -->
+  
+    <!--<div class="section projects">
+  <h3 class="about-title">Selected Projects</h3>
+  <h4>See all projects <a href="/projects">here</a>.</h4>
+  
+  <article class="item">
+    
+    <a class="item-thumbnail" style="background-image: url(/img/projects/SOCPlayground.jpg)"></a>
+    
+    <div class="item-content">
+      <h2 class="item-title">
+        <a href="/projects/soc-playground/">SOC Analyst Playground</a>
+      </h2>
+      <p>
+        
+          A hands-on blueprint for deploying a local SOC laboratory, tracking telemetry, and enhancing defensive cyber capability operations step-by-step
+
+Pr...
+        
+      </p>
+    </div>
+  </article>
+  
+  <article class="item">
+    
+    <a class="item-thumbnail" style="background-image: url(/img/projects/CTFPlatform.png)"></a>
+    
+    <div class="item-content">
+      <h2 class="item-title">
+        <a href="/projects/ctf-platform/">Customized CTF Platform</a>
+      </h2>
+      <p>
+        
+          I made a custom Capture The Flag (CTF) platform to provide a more tailored, real-world educational environment.
+
+Project Overview
+
+Drawing from my ...
+        
+      </p>
+    </div>
+  </article>
+  
+</div>
+-->
+  
+
+  <div class="section">
+    <div class="post-container">
+      
+      <h2 id="miscellaneous">Miscellaneous</h2>
+
+<ul>
+  <li>
+    <p>Updated my old blog to this new one to stay motivated with my study habits. <strong>My Plan:</strong> <code>while(studying){blogposts++;}</code></p>
+  </li>
+  <li>
+    <p>By the way, all <a href="https://capy-hax.github.io/archive/?tag=Pondering">Ponderings</a> are written without much AI involvement so I can practice my English.</p>
+  </li>
+  <li>
+    <p>If you are interested in my <a href="https://capy-hax.github.io/about/">Independent Research</a> or would like to collaborate, you can reach out to me via <a href="https://www.linkedin.com/in/maclteration">LinkedIn</a>.</p>
+  </li>
+  <li>
+    <p><strong>Fun Fact:</strong> Capybaras can chirp, grunt, whistle, and even bark!</p>
+  </li>
+  <li>
+    <p><code>$sudo apt-get install --only-upgrade motivation luck &amp;&amp; ./drink_coffee --hot</code></p>
+  </li>
+</ul>
+
+<p>   </p>
+
+    </div>
+  </div>
+</div>
+
+
+      <!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <!-- SNS Link -->
+        <!-- 
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+ -->
+        <p class="copyright" style="margin-left: -6%;">
+          &copy; <a href="https://github.com/capy-hax" target="_blank">Capyhax</a> 2024-Present
+          <br>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- add dark / light mode switcher -->
+<!-- dark / light detection, borrowed from gridsome.org -->
+<script>
+  (function () {
+    window.__onThemeChange = function () {};
+    function setTheme(newTheme) {
+      window.__theme = newTheme;
+      preferredTheme = newTheme;
+      document.body.setAttribute("data-theme", newTheme);
+      window.__onThemeChange(newTheme);
+      setThemeIcon(newTheme);
+    }
+
+    var preferredTheme;
+    try {
+      preferredTheme = localStorage.getItem("theme");
+    } catch (err) {}
+
+    window.__setPreferredTheme = function (newTheme) {
+      setTheme(newTheme);
+      try {
+        localStorage.setItem("theme", newTheme);
+      } catch (err) {}
+    };
+
+    var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    darkQuery.addListener(function (e) {
+      window.__setPreferredTheme(e.matches ? "dark" : "light");
+    });
+
+    setTheme(preferredTheme || (darkQuery.matches ? "dark" : "light"));
+  })();
+</script>
+<!-- Theme JavaScript -->
+<script src="/js/gungnir/gungnir.min.js"></script>
+
+
+<!-- Service Worker -->
+
+<script src="/js/gungnir/sw-registration.js"></script>
+<script src="/js/gungnir/snackbar.js"></script>
+
+
+
+
+
+
+<!--fastClick.js -->
+<script>
+  var $nav = document.querySelector("nav");
+  if($nav) FastClick.attach($nav);
+</script>
+
+
+<!-- Google Analytics -->
+
+
+
+<!-- Baidu Tongji -->
+
+
+
+<!-- Multi-Lingual -->
+
+
+    </div>
+
+    <!-- modify styles of navbar on mobile -->
+    <div class="mobile-nav">
+  <div class="mobile-menu-avatar">
+    <div class="avatar-container">
+      <img src="/img/header-avatar.jpg">
+    </div>
+  </div>
+
+  <p class="mobile-menu-heading"><a href="https://www.google.com/">Meow?</a></p>
+
+  
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+
+  <ul>
+    
+    <li>
+      
+      <a href="/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-home fa-lg faa-wrench"></i>
+        
+        Home
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-user fa-lg faa-wrench"></i>
+        
+        profile
+      </a>
+
+      
+      <ul class="sub-menu">
+        
+        <li>
+          <a href="/about/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          About
+          </a>
+        </li>
+        
+        <li>
+          <a href="/projects/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          Projects
+          </a>
+        </li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      
+      <a href="/archive/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-folder fa-lg faa-wrench"></i>
+        
+        Archive
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a href="/links/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-link fa-lg faa-wrench"></i>
+        
+        Links
+      </a>
+
+      
+    </li>
+    
+
+    <li>
+      <a id="mobile-search-btn" class="faa-parent animated-hover">
+        <i class="fas fa-search fa-lg faa-wrench"></i> Search
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+    <!-- support search -->
+    <div id="search" class="search-page">
+  <i class="search-close fas fa-chevron-down"></i>
+  <p class="search-title text-center"></p>
+
+  <div class="input">
+    <input
+      id="search-input"
+      type="text"
+      class="search-field"
+      placeholder="Just search ..."
+      style="background-color: transparent"
+    />
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+<script>
+  // simple-jekyll-search.js
+  SimpleJekyllSearch({
+    searchInput: document.getElementById("search-input"),
+    resultsContainer: document.getElementById("search-results"),
+    json: "/search.json",
+    searchResultTemplate:
+      '<li class="result-item item"><a href="{url}" title="{desc}"><div class="result-item-title">{title}</div><div class="result-item-subtitle">{subtitle}</div></a></li>',
+    noResultsText:
+      '<li class="result-item item"><div class="result-item-title">No Results</div></li>',
+    limit: 20,
+    fuzzy: false,
+  });
+
+  function autoFocus() {
+    setTimeout(function () {
+      document.querySelector(".search-page input").focus();
+    }, 400);
+  }
+
+  // open search page
+  $("#search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // open search page (mobile)
+  $("#mobile-search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // close search page
+  $(".search-close").click(function () {
+    $(".search-page").toggleClass("open");
+  });
+</script>
+
+
+  <!-- Migrate from head to bottom, no longer block render and still work -->
+  </body>
+</html>

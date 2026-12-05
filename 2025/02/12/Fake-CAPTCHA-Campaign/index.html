@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A blog dedicated to professional growth">
+  <meta name="keywords"  content="">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Fake CAPTCHA Campaign - Capyhax Blogs">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Key Takeaways
+
+">
+  
+  <meta property="article:published_time" content="2025-02-12T00:00:00Z">
+  
+  
+  
+  <meta property="article:tag" content="Threat Research">
+  
+  
+  <meta property="og:image" content="https://capy-hax.github.io/img/in-post/2025-02-12/header.jpg">
+  <meta property="og:url" content="https://capy-hax.github.io/2025/02/12/Fake-CAPTCHA-Campaign/">
+  <meta property="og:site_name" content="Capyhax Blogs">
+
+  <!-- Card shown when a link is shared on X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://capy-hax.github.io/img/in-post/2025-02-12/header.jpg">
+
+  <title>Fake CAPTCHA Campaign - Capyhax Blogs</title>
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/pwa/manifest.json">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="/img/favicon.svg">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://capy-hax.github.io/2025/02/12/Fake-CAPTCHA-Campaign/"><!-- Bootstrap Core CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.2/dist/css/bootstrap.min.css">
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,500"/>
+
+  <!-- Custom Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.12.1/css/all.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Font Awesome Animation -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome-animation@0.2.1/dist/font-awesome-animation.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/gungnir.css">
+
+  <!-- ga & ba script hoook -->
+  <script></script><!-- I have compressed all js dependencies into `lib.min.js` using jsDelivr -->
+  <script src="/js/lib.min.js"></script>
+</head>
+
+
+  <!-- hack iOS CSS :active style -->
+  <body ontouchstart="">
+    <!-- menu button -->
+    <div class="menu-btn-container">
+  <div class="menu-btn-wrapper">
+    <div class="menu-btn">
+      <div class="menu-btn-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="menu-text"></div>
+      <svg class="menu-svg">
+        <circle class="menu-border" cx="50%" cy="50%" r="48%"></circle>
+      </svg>
+    </div>
+    <div class="menu-btn-child-wrapper">
+      <div class="menu-btn-child" id="menu-theme-btn">
+        <span class="fa icon-theme"></span>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('bottom')">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('top')">
+        <i class="fas fa-chevron-up"></i>
+      </div>
+      
+      
+      <div class="menu-btn-child" id="menu-toc-btn">
+        <i class="fas fa-list-ul"></i>
+      </div>
+      
+      
+      <div class="menu-btn-child" id="menu-navbar-btn">
+        <i class="far fa-window-restore"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  // open menu
+  $(".menu-btn").click(function () {
+    $(".menu-btn-container").toggleClass("open");
+  });
+
+  // open navbar
+  $("#menu-navbar-btn").click(function () {
+    mobileNavToggle();
+  });
+
+  // open catalog
+  $("#menu-toc-btn").click(function () {
+    $(".side-catalog").toggleClass("open");
+  });
+
+  // set theme icon in menu
+  function setThemeIcon(newTheme) {
+    const icons = {
+      light: '"\\f185"',
+      dark: '"\\f186"',
+      sepia: '"\\f0f4"',
+    };
+    $("#menu-theme-btn").append(
+      "<style>.icon-theme:before{content:" + icons[newTheme] + "}</style>"
+    );
+  }
+
+  function toggleTheme() {
+    const themes = ["light", "dark", "sepia"];
+    // get current theme
+    const currentTheme = window.__theme;
+    const currentIndex = themes.indexOf(currentTheme);
+    // set next theme
+    const nextIndex = (currentIndex + 1) % themes.length;
+    const nextTheme = themes[nextIndex];
+    window.__setPreferredTheme(nextTheme);
+    setThemeIcon(nextTheme);
+  }
+
+  // change theme
+  $("#menu-theme-btn").click(function () {
+    toggleTheme();
+  });
+</script>
+
+
+    <div class="main-container">
+      <!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top invert">
+
+  <div class="container-fluid">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header page-scroll">
+      <!-- navbar toggle for old mobile menu button (by Hux) -->
+      <!-- <button type="button" class="navbar-toggle">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button> -->
+      <a class="navbar-brand" href="/">$ cd /home/</a>
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div id="huxblog_navbar">
+      <div class="navbar-collapse">
+        <ul class="nav navbar-nav navbar-right">
+          
+          <li>
+            
+            <a href="/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-home fa-lg faa-wrench"></i>
+              
+              Home
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-user fa-lg faa-wrench"></i>
+              
+              profile
+            </a>
+            
+            <ul class="sub-menu">
+              
+              <li>
+                <a href="/about/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                About
+                </a>
+              </li>
+              
+              <li>
+                <a href="/projects/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                Projects
+                </a>
+              </li>
+              
+            </ul>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/archive/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-folder fa-lg faa-wrench"></i>
+              
+              Archive
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/links/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-link fa-lg faa-wrench"></i>
+              
+              Links
+            </a>
+            
+          </li>
+          
+
+          <li>
+            <a id="search-btn" class="faa-parent animated-hover">
+              <i class="fas fa-search fa-lg faa-wrench"></i> Search
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- /.navbar-collapse -->
+  </div>
+  <!-- /.container -->
+</nav>
+
+<!-- Old Mobile Navbar Script (By Hux) -->
+<!-- <script>
+  // Drop Bootstarp low-performance Navbar
+  // Use customize navbar with high-quality material design animation
+  // in high-perf jank-free CSS3 implementation
+  var $body   = document.body;
+  var $toggle = document.querySelector(".navbar-toggle");
+  var $navbar = document.querySelector("#huxblog_navbar");
+  var $collapse = document.querySelector(".navbar-collapse");
+
+  var __HuxNav__ = {
+    close: function() {
+      $navbar.className = " ";
+      // wait until animation end.
+      setTimeout(function() {
+        // prevent frequently toggle
+        if($navbar.className.indexOf("in") < 0) {
+          $collapse.style.height = "0px"
+        }
+      },400)
+    },
+    open: function() {
+      $collapse.style.height = "auto"
+      $navbar.className += " in";
+    }
+  }
+
+  // Bind Event
+  $toggle.addEventListener("click", function(e) {
+    if ($navbar.className.indexOf("in") > 0) {
+      __HuxNav__.close()
+    } else {
+      __HuxNav__.open()
+    }
+  })
+
+  /**
+    * Since Fastclick is used to delegate "touchstart" globally
+    * to hack 300ms delay in iOS by performing a fake "click",
+    * Using "e.stopPropagation" to stop "touchstart" event from
+    * $toggle/$collapse will break global delegation.
+    *
+    * Instead, we use a "e.target" filter to prevent handler
+    * added to document close HuxNav.
+    *
+    * Also, we use "click" instead of "touchstart" as compromise
+    */
+  document.addEventListener("click", function(e){
+    if(e.target == $toggle) return;
+    if(e.target.className == "icon-bar") return;
+    __HuxNav__.close();
+  })
+</script> -->
+
+
+      <!-- Image to hack wechat -->
+<!-- <img src="/img/in-post/2025-02-12/header.jpg" width="0" height="0"> -->
+
+<!-- Reading progress bar: fills as the reader scrolls through the post -->
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
+
+<!-- Post Header -->
+
+
+<style type="text/css">
+  header.intro-header{
+    position: relative;
+    background-image: url('/img/in-post/2025-02-12/header.jpg');
+    background: ;
+  }
+
+  
+</style>
+
+
+
+
+
+
+
+<header class="intro-header style-text" >
+
+  <div class="header-mask"></div>
+  
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <div class="post-heading">
+          <div class="tags">
+            
+            <a class="tag" href="/archive/?tag=Threat+Research" title="Threat Research">Threat Research</a>
+            
+          </div>
+          <h1>Fake CAPTCHA Campaign</h1>
+          
+          <h2 class="subheading">Win + R / Ctrl + V / Enter</h2>
+          
+          <span class="meta">Posted by Capyhax on February 12, 2025 &middot; 10 min read</span>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Post Content -->
+<article>
+  <div class="container">
+    <div class="row">
+      <!-- Post Container -->
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 post-container">
+        <!-- Multi-Lingual -->
+        
+
+        <h2 id="key-takeaways">Key Takeaways</h2>
+
+<ul>
+  <li>In late July 2024, there was a noticeable rise in the number of PowerShell command detection that is run by different users each day. These users reported seeing CAPTCHA challenges, which led to the spread of InfoStealer.</li>
+  <li>In the months of October to December 2024, the number of victims affected by the CAPTCHA-based scheme began to dwindle. This decrease is likely due to heightened user awareness of the ongoing campaign or a reduction in the distribution of the Infostealer malware.</li>
+  <li>Throughout the course of the campaign, it was observed that the techniques employed by the fake CAPTCHA verification evolved. These changes included the use of various encryption methods and obfuscation techniques, which were designed to complicate the analysis efforts of security researchers.</li>
+  <li>This report highlights the various PowerShell (PS) variants observed during the campaign, analysis of the Infostealer malware, and evaluation of the potential risks associated with its distribution and impact.</li>
+</ul>
+
+<p><img src="/img/in-post/2025-02-12/header.jpg" alt="001-High-Level-Diagram.png" /></p>
+
+<h2 id="case-summary">Case Summary</h2>
+
+<p>Threat actors start their attack by deploying a domain to host the first-stage payload. Typically, this payload is stored in a <strong>.txt</strong> file, which contains obfuscated PowerShell commands designed to hinder security analysts from easily decrypting them. Commonly abused domains for hosting these payloads include services such as <strong>BunnyCDN</strong>, <strong>DigitalOcean</strong>, <strong>too.gle</strong>, <strong>.shop</strong>, <strong>.cash</strong> and <strong>.xyz</strong> domains.</p>
+
+<p>Once the first-stage payload is in place, the threat actors will proceed to distribute Fake CAPTCHA verifications through multiple vectors, including Compromised Websites, Pop-Up Advertisements, Free Pirated Softwares, Facebook surveys, and YouTube download links.</p>
+
+<p>This campaign uses social engineering tactics that exploits users’ inherent trust in CAPTCHA verification process. Unsuspecting users (victim) believe that they are completing a legitimate CAPTCHA verification process but are unknowingly tricked into executing a malicious command.</p>
+
+<p>When users click the button labeled <strong>“Click to verify you are human”</strong> or <strong>“I’m not a robot”</strong> a JavaScript function is triggered. This JavaScript function automatically copies an encoded malicious PowerShell command to the user’s clipboard.</p>
+
+<p>The fake CAPTCHA then instructs the user to perform the following steps:</p>
+
+<ol>
+  <li>Press <strong>CTRL + R</strong> (to open the Run dialog)</li>
+  <li>Press <strong>CTRL + V</strong> (to paste the copied command)</li>
+  <li>Press <strong>ENTER</strong> (to execute the command)</li>
+</ol>
+
+<p>Executing this PowerShell script installs an Infostealer malware, which proceeds in the exfiltration of sensitive data back to the attacker’s command-and-control (C2) infrastructure.</p>
+
+<p>Between July and December, multiple variants of the campaign were observed, to hinder security analysts in analyzing the malware, indicating an ongoing adaptation and refinement by the threat actors.</p>
+
+<p><img src="/img/in-post/2025-02-12/image2.jpg" alt="001-Simplified-Diagram.png" /></p>
+
+<p>For a much simpler explanation, the diagram above illustrates how victims are lured into following Fake CAPTCHA Verification steps distributed through malicious websites, social media ads, phishing emails, and pirated software downloads.</p>
+
+<p>If the victim follows the Fake CAPTCHA verification instructions, CTRL + R, CTRL + V and ENTER, their computer becomes infected with infostealer malware. This malware then begins to silently collect sensitive data from the victim’s system, which may include:</p>
+<ul>
+  <li>Browser-stored credentials such as saved passwords and auto-fill information</li>
+  <li>Cryptocurrency wallets and related keys or information</li>
+  <li>System information like device details and configuration</li>
+  <li>Two-factor authentication (2FA) data from apps or services</li>
+  <li>Emails, including login credentials or sensitive conversations</li>
+  <li>Usernames and passwords for various online accounts</li>
+</ul>
+
+<h2 id="initial-access">Initial Access</h2>
+
+<p><img src="/img/in-post/2025-02-12/image3.jpg" alt="Infostealer malware distributed via YouTube Videos" /></p>
+
+<p>Adversaries may gain access to a system when a user visits a website during normal browsing. This technique typically targets the user’s web browser for exploitation, but adversaries may also use compromised websites. In this case, the threat actor distributes fake CAPTCHA verifications through various vectors, through Compromised Websites, Pop-Up Advertisements, Free Pirated Software, Facebook Surveys, and YouTube download links, to increase the likelihood of successful exploitation.</p>
+
+<h2 id="execution">Execution</h2>
+
+<p><img src="/img/in-post/2025-02-12/image4.jpg" alt="Verify You Are Human" /></p>
+
+<p>The adversary relies on specific user actions to achieve execution. Victims are deceived into clicking the <strong>“I’m not a robot”</strong> button, which automatically copies a malicious PowerShell script to their clipboard. The attacker then employs social engineering to manipulate users into executing the script by instructing them to open a Run terminal, paste the copied code, and press Enter. This method exploits user trust in CAPTCHA verification processes to deliver and execute malicious payloads seamlessly.</p>
+
+<p><img src="/img/in-post/2025-02-12/image5.jpg" alt="JavaScript that copies malicious PowerShell Command" /></p>
+
+<p>Adversaries abuse a JavaScript function to automatically copy malicious PowerShell commands and scripts for user execution. This malicious PowerShell script can be used to download and run executables from the Internet, which can be executed from disk or in the memory</p>
+
+<p><img src="/img/in-post/2025-02-12/image6.jpg" alt="Registry Run Keys being added for Persistence" /></p>
+
+<p>Adversaries establish persistence by adding the malicious program, specifically the infostealer malware to the startup folder or referencing it via a Registry Run key.  So each time the user boots up their workstation, the malware is automatically executed, ensuring continuous access and data exfiltration without requiring further user interaction. This technique allows the attacker to maintain a foothold and remain undetected on the system, making detection and removal of the malware more challenging.</p>
+
+<h2 id="defense-evasion">Defense Evasion</h2>
+
+<p><img src="/img/in-post/2025-02-12/image7.jpg" alt="Concealed File Extension" /></p>
+
+<p>Adversaries may use deceptive file extensions to disguise malware. In this case, the first-stage payload, which contains the PowerShell command, is hidden within a different file format. Users may fail to recognize the file as malicious due to its benign appearance and misleading extension.</p>
+
+<p><img src="/img/in-post/2025-02-12/image8.jpg" alt="Obfuscated Variables" /></p>
+
+<p>Adversaries encrypt files to obfuscate strings, bytes, and other identifiable patterns, to delay detection. This encryption conceals malicious artifacts within a file used in an intrusion, making analysis more challenging. In this case, the first-stage payload contains the second-stage payload, which remains hidden until it is decrypted, further complicating detection and investigation.</p>
+
+<p><img src="/img/in-post/2025-02-12/image9.jpg" alt="Mshta.exe Used To Run The Malicious PowerShell" /></p>
+
+<p>Adversaries uses PowerShell to execute mshta.exe, using it as a proxy to run malicious files through a trusted Windows utility.</p>
+
+<h2 id="variants-observed">Variants Observed</h2>
+
+<h3 id="1-no-encryption">1. No Encryption</h3>
+
+<p>This variant is straightforward and lacks any obfuscation. Victims of this variant are deceived because they just trust the process of the CAPTCHA verification without any suspicion.</p>
+
+<p><img src="/img/in-post/2025-02-12/image10.jpg" alt="NoEncryption" /></p>
+
+<h3 id="2-i-am-not-a-robot">2. I am not a robot</h3>
+
+<p>In this variant, the threat actor incorporates a “I am not a robot - reCAPTCHA Verification ID: #” at the end of the PowerShell command copied by the user.</p>
+
+<p><img src="/img/in-post/2025-02-12/image11.jpg" alt="Iamnotarobot" /></p>
+
+<p>This tactic ensures that, once the user pastes the command into the run prompt, the only visible element is the word “reCAPTCHA verification ID: #”, obscuring the domain it contacts. This is likely intended to enhance the perceived legitimacy of the action, adding an extra layer of trust to manipulate the victim.</p>
+
+<p><img src="/img/in-post/2025-02-12/image12.jpg" alt="Concealed malicious command" /></p>
+
+<h3 id="3-base64-encryption--null">3. Base64 Encryption + Null</h3>
+
+<p>This variant encrypts the entire command using base64.</p>
+
+<p><img src="/img/in-post/2025-02-12/image13.jpg" alt="Base64encandnull" /></p>
+
+<p>If the user is unaware of base64 encoding, they are likely to fall victim to the attack. Even if the user examines the copied command, they will not understand its content, leading them to trust that it is a legitimate CAPTCHA verification. If the user recognizes that the command is encoded in base64 and tries to decodes it, the output may still seem confusing at first glance. If the security analyst only takes a quick look, they may be misled and fail to identify the true nature of the decoded command.</p>
+
+<p><img src="/img/in-post/2025-02-12/image14.jpg" alt="Converted using Base64" /></p>
+
+<p>To gain better visibility of the command, analysts can attempt to remove null characters. By eliminating any null characters or padding, analysts may be able to reveal the underlying structure and intent of the command. Here’s an example of the output after removing null characters</p>
+
+<p><img src="/img/in-post/2025-02-12/image15.jpg" alt="Added Remove Null Recipe" /></p>
+
+<h3 id="4-aes--ascii-combo">4. AES + ASCII Combo</h3>
+
+<p>In this variant, analysts may feel a bit overwhelmed by the complexity of the command and will either escalate the issue to a more experienced colleague or dismiss it as a normal PowerShell process. While experienced analysts might suspect that the command is encrypted via hex, they may be deterred when they realize it cannot be decrypted by a simple hex-to-plain text conversion. This variant utilizes AES encryption to obscure the true nature of the malicious command. Upon closer inspection, you can see that the PowerShell command reveals that it also includes the decryption key, further complicating the analysis and potentially allowing the attacker to execute the malicious code undetected.</p>
+
+<p><img src="/img/in-post/2025-02-12/image16.jpg" alt="AESandASCII" /></p>
+
+<p>If an analyst successfully decrypts the PowerShell command, congratulations! Another layer of obfuscation shows! At first glance, this layer may be challenging to read, but using generic code beautify recipe in CyberChef can simplify the code reading process.</p>
+
+<p><img src="/img/in-post/2025-02-12/image17.jpg" alt="AES Decrypt + Generic Code Beautify" /></p>
+
+<p>Each character is encoded in ASCII, and a function adds 59 to the ASCII values. This additional layer of encryption makes the command more confusing to decrypt. To decrypt, subtract 59 from the ASCII values and then convert them back to their corresponding characters. This will reveal the second-stage payload, uncovering the malicious content hidden behind multiple layers of obfuscation.</p>
+
+<p><img src="/img/in-post/2025-02-12/image18.jpg" alt="Subtracted 59 and Converted to ASCII Strings" /></p>
+
+<h3 id="5-aes--anti-analysis">5. AES + Anti Analysis</h3>
+
+<p>This variant is almost identical to the previous one, utilizing the same encryption method and additional layers of encryption.</p>
+
+<p><img src="/img/in-post/2025-02-12/image19.jpg" alt="AESandAntiAnalysis" /></p>
+
+<p>Although the key difference between the two lies in its behavior. In this variant, before executing the malicious payload, the PowerShell command checks if any analysis tools are running, such as:</p>
+
+<ul>
+  <li>autoruns.exe</li>
+  <li>dumpcap.exe</li>
+  <li>petools.exe</li>
+  <li>resourcehacker.exe</li>
+  <li>procexp.exe</li>
+  <li>tcpview.exe</li>
+  <li>Wireshark.exe</li>
+  <li>ida.exe</li>
+  <li>ProcessHacker.exe</li>
+</ul>
+
+<p><img src="/img/in-post/2025-02-12/image20.jpg" alt="Command Checks For Analysis Tools" /></p>
+
+<p>If any of these tools are detected running, the PowerShell command will not execute. This mechanism prevents the malware from being analyzed, making it difficult for analysts to observe its true behavior.</p>
+
+<p>For analysts performing dynamic malware analysis, this can be a bit confusing. They may wonder why the malware didn’t run after entering the powershell command, unaware that the detection of analysis tools is part of the encryption mechanism, with the list of tools also being encrypted via AES. So for the malware to run, they first need to decrypt and remove the PowerShell command that checks for the detection of analysis tools.</p>
+
+<h3 id="6-obfuscated-and-inflated">6. Obfuscated and Inflated</h3>
+
+<p>This variant is one of my favorites. The beauty of this variant lies in its simplicity, and to be honest, quite smart. When I first attempted to decrypt it, I focused on identifying the encryption method used, not realizing that the first few parts of the encryption was merely junk to confuse analysts, intentionally designed to frustrate them into giving up.</p>
+
+<p><img src="/img/in-post/2025-02-12/image21.jpg" alt="ObfuscatedandInflated" /></p>
+
+<p>The key to understanding this variant lies in effective cleaning, removing unreadable or misleading parts to focus on the readable portion of the command. Once you’ve done that, it becomes clear that the final portion of the command is where the magic happens. Upon decoding the Base64 encryption, the expected command does not immediately appear</p>
+
+<p><img src="/img/in-post/2025-02-12/image22.jpg" alt="Converted to Base64" /></p>
+
+<p>Revisiting the PowerShell command shows that the Base64 string is decompressed after decryption. This means that, to fully see the real command, You need to inflate (compress) it after decoding, to reveal the true payload hidden within.</p>
+
+<p><img src="/img/in-post/2025-02-12/image23.jpg" alt="Raw Inflate Recipe" /></p>
+
+<h2 id="cyberchef-recipes">CyberChef Recipes</h2>
+
+<pre><code class="language-bash">1. [{"op":"From Base64","args":["A-Za-z0-9+/=",true,false]},{"op":"Remove null bytes","args":[]}]
+2. [{"op":"AES Decrypt","args":[{"option":"Hex","string":""},{"option":"Hex","string":""},"CBC","Hex","Raw",{"option":"Hex","string":""},{"option":"Hex","string":""}]}]
+3. [{"op":"From Base64","args":["A-Za-z0-9+/=",true,false]},{"op":"Raw Inflate","args":[0,0,"Adaptive",false,false]}]
+</code></pre>
+
+<h2 id="mitre-attck-enterprise">MITRE ATT&amp;CK Enterprise</h2>
+
+<pre><code class="language-bash">Drive by Compromise - T1189
+Phishing - T1566
+Malvertising - T1583.008
+User Execution - T1204
+Command and Scripting Interpreter / PowerShell - T1059.001
+Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder - T1547.001 
+Masquerading: Masquerade File Type - T1036.008
+Obfuscated Files or Information: Encrypted/Encoded File - T1027.013
+System Binary Proxy Execution: Mshta - T1218.005
+Clipboard Data - T1115
+Process Injection: Process Hollowing - T1055.012
+Exfiltration Over C2 Channel - T1041
+</code></pre>
+
+<hr />
+
+<h2 id="recommendations">Recommendations</h2>
+
+<ol>
+  <li>Train users on ClickFix tactics: Emphasize that legitimate CAPTCHAs, software updates, or IT support will never ask users to paste commands into a terminal, PowerShell, or the Run dialog.</li>
+  <li>Enforce least privilege: Require standard user accounts for everyday employees. This inherently blocks them from modifying system-wide registry hives (e.g., HKEY_LOCAL_MACHINE), effectively preventing malware persistence. (Note: While the malware can still execute, this restriction prevents it from persisting on the system.)</li>
+  <li>Reset compromised credentials: If a user executes a ClickFix command, immediately reset their password, revoke active session tokens, and audit their account for unauthorized MFA or inbox forwarding changes.</li>
+</ol>
+
+
+        <hr style="visibility: hidden;">
+        <ul class="pager">
+          
+          <li class="previous">
+            <a
+              href="/2023/12/18/Capyhax/"
+              data-toggle="tooltip"
+              data-placement="top"
+              title="Capyhax"
+            >
+              Previous<br>
+              <span>Capyhax</span>
+            </a>
+          </li>
+          
+
+          
+          <li class="next">
+            <a
+              href="/2025/10/26/PH-Smishing-Campaign/"
+              data-toggle="tooltip"
+              data-placement="top"
+              title="PH Smishing Campaign"
+            >
+              Next<br>
+              <span>PH Smishing Campaign</span>
+            </a>
+          </li>
+          
+        </ul>
+        <hr style="visibility: hidden;">
+
+        <section class="author-profile">
+  <div class="info">
+    <div class="avatar">
+      <img src="/img/Main-CapyhaxLogo.jpg" />
+    </div>
+    <h1>Capyhax</h1>
+  </div>
+</section>
+
+
+        
+      </div>
+
+      <!-- Side Catalog Container -->
+      
+        <!-- Side Catalog Container -->
+<div class="col-lg-2 col-lg-offset-0 sidebar-container catalog-container">
+  <div class="side-catalog">
+    <hr class="hidden-sm hidden-xs" />
+    <h5>
+      <a class="catalog-toggle" href="#">CATALOG</a>
+    </h5>
+    <ul class="catalog-body"></ul>
+  </div>
+</div><link href="https://cdn.jsdelivr.net/npm/tocbot@4.10.0/dist/tocbot.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript">
+  function generateCatalog(selector) {
+    // links page
+    if ("post" == "links") {
+      _containerSelector = "div.link-list";
+    }
+    // interop with multilangual
+    else {
+      if ("" == "true") {
+        _containerSelector = "div.post-container.active";
+      } else {
+        _containerSelector = "div.post-container";
+      }
+    }
+
+    tocbot.init({
+      // Where to render the table of contents.
+      tocSelector: selector,
+      // Where to grab the headings to build the table of contents.
+      contentSelector: _containerSelector,
+      // Which headings to grab inside of the contentSelector element.
+      headingSelector: "h2, h3, h4, h5, h6",
+    });
+    return true;
+  }
+
+  generateCatalog(".catalog-body");
+
+  // toggle side catalog
+  $(".catalog-toggle").click(function (e) {
+    e.preventDefault();
+    $(".side-catalog").toggleClass("fold");
+  });
+</script>
+
+      
+    </div>
+  </div>
+</article>
+
+<script>
+  // Reading progress bar: 0% at the top of the page, 100% when the end of the post is on screen
+  (function () {
+    var bar = document.getElementById("reading-progress-bar");
+    var post = document.querySelector(".post-container");
+    if (!bar || !post) return;
+    var waiting = false;
+
+    function update() {
+      waiting = false;
+      var scrolled = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var postEnd = post.getBoundingClientRect().bottom + scrolled;
+      var distance = postEnd - window.innerHeight;
+      var progress = distance > 0 ? scrolled / distance : 1;
+      progress = Math.max(0, Math.min(1, progress));
+      bar.style.transform = "scaleX(" + progress + ")";
+    }
+
+    function schedule() {
+      if (waiting) return;
+      waiting = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    update();
+  })();
+</script>
+
+<!-- add support for mathjax by voleking-->
+
+
+<!-- support for chart and mermaid -->
+
+
+
+
+<!-- support for enhancement emoji -->
+
+
+
+  <!-- anchor.js: http://bryanbraun.github.io/anchorjs/ -->
+<script>
+  anchors.options = {
+    visible: "always",
+    placement: "right",
+    icon: "#",
+  };
+  anchors
+    .add()
+    .remove(".intro-header h1")
+    .remove(".subheading")
+    .remove(".sidebar-container h5");
+</script>
+<style>
+  /* place left on bigger screen */
+  @media all and (min-width: 800px) {
+    .anchorjs-link {
+      position: absolute;
+      left: -0.75em;
+      font-size: 1.1em;
+      margin-top: -0.1em;
+    }
+  }
+</style>
+
+
+
+
+
+      <!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <!-- SNS Link -->
+        <!-- 
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+ -->
+        <p class="copyright" style="margin-left: -6%;">
+          &copy; <a href="https://github.com/capy-hax" target="_blank">Capyhax</a> 2024-Present
+          <br>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- add dark / light mode switcher -->
+<!-- dark / light detection, borrowed from gridsome.org -->
+<script>
+  (function () {
+    window.__onThemeChange = function () {};
+    function setTheme(newTheme) {
+      window.__theme = newTheme;
+      preferredTheme = newTheme;
+      document.body.setAttribute("data-theme", newTheme);
+      window.__onThemeChange(newTheme);
+      setThemeIcon(newTheme);
+    }
+
+    var preferredTheme;
+    try {
+      preferredTheme = localStorage.getItem("theme");
+    } catch (err) {}
+
+    window.__setPreferredTheme = function (newTheme) {
+      setTheme(newTheme);
+      try {
+        localStorage.setItem("theme", newTheme);
+      } catch (err) {}
+    };
+
+    var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    darkQuery.addListener(function (e) {
+      window.__setPreferredTheme(e.matches ? "dark" : "light");
+    });
+
+    setTheme(preferredTheme || (darkQuery.matches ? "dark" : "light"));
+  })();
+</script>
+<!-- Theme JavaScript -->
+<script src="/js/gungnir/gungnir.min.js"></script>
+
+
+<!-- Service Worker -->
+
+<script src="/js/gungnir/sw-registration.js"></script>
+<script src="/js/gungnir/snackbar.js"></script>
+
+
+
+
+
+
+<!--fastClick.js -->
+<script>
+  var $nav = document.querySelector("nav");
+  if($nav) FastClick.attach($nav);
+</script>
+
+
+<!-- Google Analytics -->
+
+
+
+<!-- Baidu Tongji -->
+
+
+
+<!-- Multi-Lingual -->
+
+
+    </div>
+
+    <!-- modify styles of navbar on mobile -->
+    <div class="mobile-nav">
+  <div class="mobile-menu-avatar">
+    <div class="avatar-container">
+      <img src="/img/header-avatar.jpg">
+    </div>
+  </div>
+
+  <p class="mobile-menu-heading"><a href="https://www.google.com/">Meow?</a></p>
+
+  
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+
+  <ul>
+    
+    <li>
+      
+      <a href="/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-home fa-lg faa-wrench"></i>
+        
+        Home
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-user fa-lg faa-wrench"></i>
+        
+        profile
+      </a>
+
+      
+      <ul class="sub-menu">
+        
+        <li>
+          <a href="/about/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          About
+          </a>
+        </li>
+        
+        <li>
+          <a href="/projects/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          Projects
+          </a>
+        </li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      
+      <a href="/archive/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-folder fa-lg faa-wrench"></i>
+        
+        Archive
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a href="/links/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-link fa-lg faa-wrench"></i>
+        
+        Links
+      </a>
+
+      
+    </li>
+    
+
+    <li>
+      <a id="mobile-search-btn" class="faa-parent animated-hover">
+        <i class="fas fa-search fa-lg faa-wrench"></i> Search
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+    <!-- support search -->
+    <div id="search" class="search-page">
+  <i class="search-close fas fa-chevron-down"></i>
+  <p class="search-title text-center"></p>
+
+  <div class="input">
+    <input
+      id="search-input"
+      type="text"
+      class="search-field"
+      placeholder="Just search ..."
+      style="background-color: transparent"
+    />
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+<script>
+  // simple-jekyll-search.js
+  SimpleJekyllSearch({
+    searchInput: document.getElementById("search-input"),
+    resultsContainer: document.getElementById("search-results"),
+    json: "/search.json",
+    searchResultTemplate:
+      '<li class="result-item item"><a href="{url}" title="{desc}"><div class="result-item-title">{title}</div><div class="result-item-subtitle">{subtitle}</div></a></li>',
+    noResultsText:
+      '<li class="result-item item"><div class="result-item-title">No Results</div></li>',
+    limit: 20,
+    fuzzy: false,
+  });
+
+  function autoFocus() {
+    setTimeout(function () {
+      document.querySelector(".search-page input").focus();
+    }, 400);
+  }
+
+  // open search page
+  $("#search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // open search page (mobile)
+  $("#mobile-search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // close search page
+  $(".search-close").click(function () {
+    $(".search-page").toggleClass("open");
+  });
+</script>
+
+
+  <!-- Migrate from head to bottom, no longer block render and still work -->
+  </body>
+</html>

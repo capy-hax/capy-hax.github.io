@@ -1,0 +1,67 @@
+
+[
+  
+    {
+      "title"    : "PH Smishing Campaign",
+      "subtitle" : "SMS Blaster / IMSI Catcher",
+      "tags"     : "Threat Research",
+      "url"      : "/2025/10/26/PH-Smishing-Campaign/",
+      "date"     : "2025-10-26 00:00:00 +0000",
+      "type"     : "posts"
+    } ,
+  
+    {
+      "title"    : "Fake CAPTCHA Campaign",
+      "subtitle" : "Win + R / Ctrl + V / Enter",
+      "tags"     : "Threat Research",
+      "url"      : "/2025/02/12/Fake-CAPTCHA-Campaign/",
+      "date"     : "2025-02-12 00:00:00 +0000",
+      "type"     : "posts"
+    } ,
+  
+    {
+      "title"    : "Capyhax",
+      "subtitle" : "Start Of My Cybersecurity Journey",
+      "tags"     : "Pondering",
+      "url"      : "/2023/12/18/Capyhax/",
+      "date"     : "2023-12-18 00:00:00 +0000",
+      "type"     : "posts"
+    } ,
+  
+    {
+      "title"    : "Huntress CTF 2023",
+      "subtitle" : "Expanding CTF Experience",
+      "tags"     : "Capture-The-Flag",
+      "url"      : "/2023/11/01/Huntress-CTF-2023/",
+      "date"     : "2023-11-01 00:00:00 +0000",
+      "type"     : "posts"
+    } ,
+  
+    {
+      "title"    : "Iteration",
+      "subtitle" : "End Of My Esports Journey",
+      "tags"     : "Pondering",
+      "url"      : "/2022/09/10/Iteration/",
+      "date"     : "2022-09-10 00:00:00 +0000",
+      "type"     : "posts"
+    } ,
+  
+    {
+      "title"    : "SOC Analyst Playground",
+      "subtitle" : "Deploying Zeek &amp; Elastic SIEM",
+      "tags"     : "Projects",
+      "url"      : "/projects/soc-playground/",
+      "date"     : "2024-01-15 00:00:00 +0000",
+      "type"     : "projects"
+    } ,
+  
+    {
+      "title"    : "Customized CTF Platform",
+      "subtitle" : "Creating My Own CTF Platform",
+      "tags"     : "Projects",
+      "url"      : "/projects/ctf-platform/",
+      "date"     : "2026-06-22 00:00:00 +0000",
+      "type"     : "projects"
+    } 
+  
+]

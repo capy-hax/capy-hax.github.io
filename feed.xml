@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Capyhax</title>
+    <description>A blog dedicated to professional growth</description>
+    <link>https://capy-hax.github.io/</link>
+    <atom:link href="https://capy-hax.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <pubDate>Sat, 05 Dec 2026 04:42:56 +0000</pubDate>
+    <lastBuildDate>Sat, 05 Dec 2026 04:42:56 +0000</lastBuildDate>
+    <generator>Jekyll v3.10.0</generator>
+    
+      <item>
+        <title>PH Smishing Campaign</title>
+        <subtitle>SMS Blaster / IMSI Catcher</subtitle>
+        <description>&lt;h2 id=&quot;key-takeaways&quot;&gt;Key Takeaways&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;In early September 2024, subtle reports and social media posts began circulating, asking  whether Philippine Telecommunications and E-wallets h...</description>
+        <pubDate>Sun, 26 Oct 2025 00:00:00 +0000</pubDate>
+        <link>https://capy-hax.github.io/2025/10/26/PH-Smishing-Campaign/</link>
+        <guid isPermaLink="true">https://capy-hax.github.io/2025/10/26/PH-Smishing-Campaign/</guid>
+        
+        <category>Threat Research</category>
+        
+        
+      </item>
+    
+      <item>
+        <title>Fake CAPTCHA Campaign</title>
+        <subtitle>Win + R / Ctrl + V / Enter</subtitle>
+        <description>&lt;h2 id=&quot;key-takeaways&quot;&gt;Key Takeaways&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;In late July 2024, there was a noticeable rise in the number of PowerShell command detection that is run by different users each day. These use...</description>
+        <pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
+        <link>https://capy-hax.github.io/2025/02/12/Fake-CAPTCHA-Campaign/</link>
+        <guid isPermaLink="true">https://capy-hax.github.io/2025/02/12/Fake-CAPTCHA-Campaign/</guid>
+        
+        <category>Threat Research</category>
+        
+        
+      </item>
+    
+      <item>
+        <title>Capyhax</title>
+        <subtitle>Start Of My Cybersecurity Journey</subtitle>
+        <description>&lt;h2 id=&quot;start&quot;&gt;Start&lt;/h2&gt;
+
+&lt;p&gt;Finding a path for myself after quitting my long esports journey, I attempted to pursue a career in cybersecurity. Absolutely lacking in any prior knowledge, roadmaps ...</description>
+        <pubDate>Mon, 18 Dec 2023 00:00:00 +0000</pubDate>
+        <link>https://capy-hax.github.io/2023/12/18/Capyhax/</link>
+        <guid isPermaLink="true">https://capy-hax.github.io/2023/12/18/Capyhax/</guid>
+        
+        <category>Pondering</category>
+        
+        
+      </item>
+    
+      <item>
+        <title>Huntress CTF 2023</title>
+        <subtitle>Expanding CTF Experience</subtitle>
+        <description>&lt;h2 id=&quot;start-of-blog&quot;&gt;Start of Blog&lt;/h2&gt;
+
+&lt;p&gt;A compilation of write-ups for my favorite challenges across every category in the Huntress Capture-The-Flag 2023. Our team placed 620th out of 4,212 t...</description>
+        <pubDate>Wed, 01 Nov 2023 00:00:00 +0000</pubDate>
+        <link>https://capy-hax.github.io/2023/11/01/Huntress-CTF-2023/</link>
+        <guid isPermaLink="true">https://capy-hax.github.io/2023/11/01/Huntress-CTF-2023/</guid>
+        
+        <category>Capture-The-Flag</category>
+        
+        
+      </item>
+    
+      <item>
+        <title>Iteration</title>
+        <subtitle>End Of My Esports Journey</subtitle>
+        <description>&lt;h2 id=&quot;monologue&quot;&gt;Monologue&lt;/h2&gt;
+
+&lt;p&gt;I wrote this so I can fully conclude my esports/gaming career, leaving no room for any regrets. A story about how it started, what my ambitions were back then,...</description>
+        <pubDate>Sat, 10 Sep 2022 00:00:00 +0000</pubDate>
+        <link>https://capy-hax.github.io/2022/09/10/Iteration/</link>
+        <guid isPermaLink="true">https://capy-hax.github.io/2022/09/10/Iteration/</guid>
+        
+        <category>Pondering</category>
+        
+        
+      </item>
+    
+  </channel>
+</rss>

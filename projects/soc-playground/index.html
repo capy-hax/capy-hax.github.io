@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A blog dedicated to professional growth">
+  <meta name="keywords"  content="">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SOC Analyst Playground - Capyhax Blogs">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="A hands-on blueprint for deploying a local SOC laboratory, tracking telemetry, and enhancing defensive cyber capability operations step-by-step
+
+">
+  
+  <meta property="article:published_time" content="2024-01-15T00:00:00Z">
+  
+  
+  
+  <meta property="article:tag" content="Projects">
+  
+  
+  <meta property="og:image" content="https://capy-hax.github.io/img/projects/SOCPlayground.jpg">
+  <meta property="og:url" content="https://capy-hax.github.io/projects/soc-playground/">
+  <meta property="og:site_name" content="Capyhax Blogs">
+
+  <!-- Card shown when a link is shared on X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://capy-hax.github.io/img/projects/SOCPlayground.jpg">
+
+  <title>SOC Analyst Playground - Capyhax Blogs</title>
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/pwa/manifest.json">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="/img/favicon.svg">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://capy-hax.github.io/projects/soc-playground/"><!-- Bootstrap Core CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.2/dist/css/bootstrap.min.css">
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,500"/>
+
+  <!-- Custom Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.12.1/css/all.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Font Awesome Animation -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome-animation@0.2.1/dist/font-awesome-animation.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/gungnir.css">
+
+  <!-- ga & ba script hoook -->
+  <script></script><!-- I have compressed all js dependencies into `lib.min.js` using jsDelivr -->
+  <script src="/js/lib.min.js"></script>
+</head>
+
+
+  <!-- hack iOS CSS :active style -->
+  <body ontouchstart="">
+    <!-- menu button -->
+    <div class="menu-btn-container">
+  <div class="menu-btn-wrapper">
+    <div class="menu-btn">
+      <div class="menu-btn-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="menu-text"></div>
+      <svg class="menu-svg">
+        <circle class="menu-border" cx="50%" cy="50%" r="48%"></circle>
+      </svg>
+    </div>
+    <div class="menu-btn-child-wrapper">
+      <div class="menu-btn-child" id="menu-theme-btn">
+        <span class="fa icon-theme"></span>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('bottom')">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('top')">
+        <i class="fas fa-chevron-up"></i>
+      </div>
+      
+      
+      <div class="menu-btn-child" id="menu-toc-btn">
+        <i class="fas fa-list-ul"></i>
+      </div>
+      
+      
+      <div class="menu-btn-child" id="menu-navbar-btn">
+        <i class="far fa-window-restore"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  // open menu
+  $(".menu-btn").click(function () {
+    $(".menu-btn-container").toggleClass("open");
+  });
+
+  // open navbar
+  $("#menu-navbar-btn").click(function () {
+    mobileNavToggle();
+  });
+
+  // open catalog
+  $("#menu-toc-btn").click(function () {
+    $(".side-catalog").toggleClass("open");
+  });
+
+  // set theme icon in menu
+  function setThemeIcon(newTheme) {
+    const icons = {
+      light: '"\\f185"',
+      dark: '"\\f186"',
+      sepia: '"\\f0f4"',
+    };
+    $("#menu-theme-btn").append(
+      "<style>.icon-theme:before{content:" + icons[newTheme] + "}</style>"
+    );
+  }
+
+  function toggleTheme() {
+    const themes = ["light", "dark", "sepia"];
+    // get current theme
+    const currentTheme = window.__theme;
+    const currentIndex = themes.indexOf(currentTheme);
+    // set next theme
+    const nextIndex = (currentIndex + 1) % themes.length;
+    const nextTheme = themes[nextIndex];
+    window.__setPreferredTheme(nextTheme);
+    setThemeIcon(nextTheme);
+  }
+
+  // change theme
+  $("#menu-theme-btn").click(function () {
+    toggleTheme();
+  });
+</script>
+
+
+    <div class="main-container">
+      <!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+
+  <div class="container-fluid">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header page-scroll">
+      <!-- navbar toggle for old mobile menu button (by Hux) -->
+      <!-- <button type="button" class="navbar-toggle">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button> -->
+      <a class="navbar-brand" href="/">$ cd /home/</a>
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div id="huxblog_navbar">
+      <div class="navbar-collapse">
+        <ul class="nav navbar-nav navbar-right">
+          
+          <li>
+            
+            <a href="/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-home fa-lg faa-wrench"></i>
+              
+              Home
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-user fa-lg faa-wrench"></i>
+              
+              profile
+            </a>
+            
+            <ul class="sub-menu">
+              
+              <li>
+                <a href="/about/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                About
+                </a>
+              </li>
+              
+              <li>
+                <a href="/projects/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                Projects
+                </a>
+              </li>
+              
+            </ul>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/archive/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-folder fa-lg faa-wrench"></i>
+              
+              Archive
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/links/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-link fa-lg faa-wrench"></i>
+              
+              Links
+            </a>
+            
+          </li>
+          
+
+          <li>
+            <a id="search-btn" class="faa-parent animated-hover">
+              <i class="fas fa-search fa-lg faa-wrench"></i> Search
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- /.navbar-collapse -->
+  </div>
+  <!-- /.container -->
+</nav>
+
+<!-- Old Mobile Navbar Script (By Hux) -->
+<!-- <script>
+  // Drop Bootstarp low-performance Navbar
+  // Use customize navbar with high-quality material design animation
+  // in high-perf jank-free CSS3 implementation
+  var $body   = document.body;
+  var $toggle = document.querySelector(".navbar-toggle");
+  var $navbar = document.querySelector("#huxblog_navbar");
+  var $collapse = document.querySelector(".navbar-collapse");
+
+  var __HuxNav__ = {
+    close: function() {
+      $navbar.className = " ";
+      // wait until animation end.
+      setTimeout(function() {
+        // prevent frequently toggle
+        if($navbar.className.indexOf("in") < 0) {
+          $collapse.style.height = "0px"
+        }
+      },400)
+    },
+    open: function() {
+      $collapse.style.height = "auto"
+      $navbar.className += " in";
+    }
+  }
+
+  // Bind Event
+  $toggle.addEventListener("click", function(e) {
+    if ($navbar.className.indexOf("in") > 0) {
+      __HuxNav__.close()
+    } else {
+      __HuxNav__.open()
+    }
+  })
+
+  /**
+    * Since Fastclick is used to delegate "touchstart" globally
+    * to hack 300ms delay in iOS by performing a fake "click",
+    * Using "e.stopPropagation" to stop "touchstart" event from
+    * $toggle/$collapse will break global delegation.
+    *
+    * Instead, we use a "e.target" filter to prevent handler
+    * added to document close HuxNav.
+    *
+    * Also, we use "click" instead of "touchstart" as compromise
+    */
+  document.addEventListener("click", function(e){
+    if(e.target == $toggle) return;
+    if(e.target.className == "icon-bar") return;
+    __HuxNav__.close();
+  })
+</script> -->
+
+
+      <!-- Image to hack wechat -->
+<!-- <img src="/img/projects/SOCPlayground.jpg" width="0" height="0"> -->
+
+<!-- Reading progress bar: fills as the reader scrolls through the post -->
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
+
+<!-- Post Header -->
+
+
+<style type="text/css">
+  header.intro-header{
+    position: relative;
+    background-image: url('/img/projects/SOCPlayground.jpg');
+    background: ;
+  }
+
+  
+</style>
+
+
+
+
+
+
+
+<header class="intro-header" >
+
+  <div class="header-mask"></div>
+  
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <div class="post-heading">
+          <div class="tags">
+            
+            <a class="tag" href="/archive/?tag=Projects" title="Projects">Projects</a>
+            
+          </div>
+          <h1>SOC Analyst Playground</h1>
+          
+          <h2 class="subheading">Deploying Zeek & Elastic SIEM</h2>
+          
+          <span class="meta">Posted by Capyhax on January 15, 2024 &middot; 5 min read</span>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Post Content -->
+<article>
+  <div class="container">
+    <div class="row">
+      <!-- Post Container -->
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 post-container">
+        <!-- Multi-Lingual -->
+        
+
+        <p>A hands-on blueprint for deploying a local SOC laboratory, tracking telemetry, and enhancing defensive cyber capability operations step-by-step</p>
+
+<h2 id="project-overview">Project Overview</h2>
+
+<p>I deployed my own SIEM playground to understand the difference between theoretical understanding and real-world application. While I’ve gained some exposure and got my hand dirty to SIEM tools like Kibana and Splunk through platforms like CyberDefenders, the experience has been somewhat incomplete.</p>
+
+<p>I wanted to have more fun, explore, experiment, and simulate various attacks, to see what it looks like in the eyes of a Security Operations Center (SOC) Analyst. With my SIEM Playground, my goal is not only to acquire knowledge for both red teaming and blue teaming but to also enjoy a dynamic and interactive learning environment.</p>
+
+<hr />
+
+<h2 id="requirements">Requirements</h2>
+
+<p><img src="/img/projects/soc-playground/01-sONPLUG.png" alt="" /></p>
+
+<p>The setup is pretty simple, Oracle Virtualbox will run three virtual machines. Parrot OS as the attacker, Ubuntu for Zeek deployment and Windows 11 as the victim. I will install Elastic Agent on both Ubuntu and Windows to collect monitoring logs, metrics, and other types of data. All logs and data will then be sent to Elastic, and then I can view it through my browser in my host computer.</p>
+
+<h3 id="a-system-requirements">a. System Requirements</h3>
+<ul>
+  <li>CPU Cores: 6</li>
+  <li>CPU Threads: 12</li>
+  <li>RAM : 24 GB</li>
+  <li>DISK : 250 GB</li>
+</ul>
+
+<p><strong>NOTE:</strong> For windows machine it’s better to use an <strong>SSD</strong> for a faster boot.</p>
+
+<h3 id="b-file-downloads">b. File Downloads</h3>
+
+<ul>
+  <li><a href="https://www.virtualbox.org/wiki/Downloads">Oracle Virtualbox</a></li>
+  <li><a href="https://www.parrotsec.org/download/">Parrot OS</a></li>
+  <li><a href="https://ubuntu.com/download/desktop">Ubuntu</a></li>
+  <li><a href="https://developer.microsoft.com/en-us/windows/downloads/virtual-machines/">Windows 11 Environment</a></li>
+</ul>
+
+<hr />
+
+<h2 id="parrot-os-attack-box">Parrot OS (Attack Box)</h2>
+<h3 id="a-parrot-os-installation">a. Parrot OS Installation</h3>
+
+<p><img src="/img/projects/soc-playground/02-zbrcJET.png" alt="Parrot Site" />
+Download the parrot virtualbox <strong>ova</strong> file. At the time of this post, the version of the downloaded Parrot OS is <strong>5.3 Electro Ara</strong></p>
+
+<p><img src="/img/projects/soc-playground/03-VDdmQjD.png" alt="Parrot File" />
+Import the <strong>.ova</strong> file by double clicking the downloaded file.</p>
+
+<p><img src="/img/projects/soc-playground/04-wNSMxwg.png" alt="Import Settings" />
+Change the CPU and RAM value based on what your system unit can handle.</p>
+
+<h3 id="b-network-adapter-settings">b. Network Adapter Settings</h3>
+
+<p><img src="/img/projects/soc-playground/05-xYUxCrs.png" alt="Adapter Settings" />
+Enable Network Adapter 2 and set it to Host-only Adapter.</p>
+
+<p><strong>NOTE:</strong> if there’s no existing <strong>Host-Only Ethernet Adapter</strong>, you can easily make one in the <strong>tools » network</strong> of virtualbox</p>
+
+<h3 id="c-update-linux">c. Update Linux</h3>
+
+<pre><code class="language-bash">┌─[parrot@parrot]─[~]
+└──╼ $sudo apt-get update
+</code></pre>
+
+<pre><code class="language-bash">┌─[parrot@parrot]─[~]
+└──╼ $sudo apt-get upgrade
+</code></pre>
+
+<hr />
+
+<h2 id="ubuntu-zeek">Ubuntu (Zeek)</h2>
+<h3 id="a-ubuntu-installation">a. Ubuntu Installation</h3>
+
+<p><img src="/img/projects/soc-playground/06-3xxLO37.png" alt="Ubuntu Site" />
+Download the ubuntu <strong>iso</strong> file. At the time of this post, the version of the downloaded iso file is <strong>22.04.3 LTS</strong></p>
+
+<p><img src="/img/projects/soc-playground/07-qp71bKK.png" alt="New Machine" />
+Create a new machine in <strong>Oracle VM</strong></p>
+
+<p><img src="/img/projects/soc-playground/08-LwQqEZi.png" alt="Settings" />
+Change the Name to <strong>Zeek</strong> and find the <strong>.iso</strong> file you downloaded</p>
+
+<p><img src="/img/projects/soc-playground/09-RYIdBfq.png" alt="Memory &amp; Processor" />
+You can set the settings of base memory and processors but for the purpose of this lab, 4MB ram and 2 Processors are enough</p>
+
+<h3 id="b-network-adapter-settings-1">b. Network Adapter Settings</h3>
+
+<p><img src="/img/projects/soc-playground/10-XNNhcpc.png" alt="Network Adapter" />
+Enable Network Adapter 2 and set it to Host-only Adapter, same as the Parrot OS adapter settings. Enable <strong>Promiscuous Mode</strong> and set it to <strong>Allow All</strong> so thal all network data packets can be accessed and viewed by all network adapters</p>
+
+<h3 id="c-guest-additions">c. Guest Additions</h3>
+
+<p>Guest additions are to ensure that the guest’s system time is better synchronized with that of the host and that the resize capabilities are working</p>
+
+<p><img src="/img/projects/soc-playground/11-jGyr03N.png" alt="Part 1" /></p>
+
+<p><img src="/img/projects/soc-playground/12-0F7DwTa.png" alt="Part 2" /></p>
+
+<p><img src="/img/projects/soc-playground/13-uBEFi1w.png" alt="Part 3" /></p>
+
+<h3 id="d-zeek-installation">d. Zeek Installation</h3>
+
+<p><a href="https://docs.zeek.org/en/master/install.html">https://docs.zeek.org/en/master/install.html</a>
+<img src="/img/projects/soc-playground/14-RPZVRG3.png" alt="Zeek Site" />
+Copy the highlighted part above and enter it inside the terminal, but before running the command highlighted above, <strong>install curl</strong> first</p>
+
+<pre><code class="language-bash">└──╼ sudo apt install curl
+</code></pre>
+
+<p><img src="/img/projects/soc-playground/15-OxQaRbX.png" alt="Postfix Config" /></p>
+
+<p>After running the command, There will be a postfix configuration popup notification. Select <strong>no configuration</strong> then select <strong>Ok</strong></p>
+
+<p>Then navigate to <strong>/etc</strong> folder to configure <strong>networks.cfg</strong> and <strong>node.cfg</strong></p>
+<pre><code class="language-bash">└──╼ su root
+└──╼ cd /opt/bin/etc
+</code></pre>
+
+<pre><code class="language-bash">└──╼ nano networks.config
+</code></pre>
+<p><img src="/img/projects/soc-playground/16-Qhj8dEV.png" alt="networks.config" />
+Add a Private IP space that’s synonymous of your host-based configuration</p>
+
+<pre><code class="language-bash">└──╼ nano node.cfg
+</code></pre>
+<p><img src="/img/projects/soc-playground/17-NCMq7LA.png" alt="node.cfg" />
+Delete the value of interface which is <strong>eth0</strong> and then replace with <strong>enp0s8</strong></p>
+
+<p><strong>NOTE:</strong> <strong>enp0s8</strong> is where the host-based network is located in</p>
+
+<hr />
+
+<h2 id="windows-11-victim">Windows 11 (Victim)</h2>
+<h3 id="a-win11-installation">a. Win11 Installation</h3>
+
+<p><img src="/img/projects/soc-playground/18-b9r2jIy.png" alt="win11 site" />
+Download the win11 <strong>ova</strong> file.</p>
+
+<p><img src="/img/projects/soc-playground/19-sFHHSbO.png" alt="win11 install" />
+Import the <strong>.ova</strong> file by double clicking the downloaded file.</p>
+
+<p><img src="/img/projects/soc-playground/20-eJB25HM.png" alt="win11 import settings" />
+You can change the value highlighted above based on what your system can handle. Make sure that the <strong>Guest OS Type</strong> is Windows 11.</p>
+
+<h3 id="b-network-adapter-settings-2">b. Network Adapter Settings</h3>
+
+<p><img src="/img/projects/soc-playground/21-2wwqZlD.png" alt="win11 adapter settings" />
+Enable Adapter 2 and attatch <strong>Host-only Ethernet Adapter</strong></p>
+
+<p><strong>NOTE:</strong> Make sure that the IPv4 Address is set to the Host-only Adapter IP address</p>
+<pre><code class="language-bash">ipconfig /all
+</code></pre>
+
+<h3 id="c-disable-win-defender">c. Disable Win Defender</h3>
+
+<p><img src="/img/projects/soc-playground/22-Fz5ve39.png" alt="Virus &amp; Threat Protection" /></p>
+
+<p>Go to <strong>virus &amp; threat protection</strong> settings</p>
+
+<p><img src="/img/projects/soc-playground/23-GKjzmPk.png" alt="Tamper Protection" /></p>
+
+<p>turn <strong>off</strong> Tamper Protection</p>
+
+<p>Open Local Group Policy Editor</p>
+<pre><code>gpedit.msc
+</code></pre>
+
+<p><img src="/img/projects/soc-playground/24-xPC9w7q.png" alt="LGPE_Step1" />
+Go to <strong>Microsoft Defender Antivirus</strong></p>
+
+<p><img src="/img/projects/soc-playground/25-TQzILkT.png" alt="LGPE_Step2" />
+<strong>Enable</strong> the Turn off Microsoft Defender Antivirus</p>
+
+<p><img src="/img/projects/soc-playground/26-k6B3sHS.png" alt="LGPE_Step3" />
+Go to <strong>Real-Time Protection</strong></p>
+
+<p><img src="/img/projects/soc-playground/27-U3Gvl3Y.png" alt="LGPE_Step4" />
+<strong>Enable</strong> the Turn off real-time protection</p>
+
+<p><img src="/img/projects/soc-playground/28-4pKhRg7.png" alt="LGPE_Step5" />
+<strong>Enable</strong> the Turn off behavior monitoring</p>
+
+<p><img src="/img/projects/soc-playground/29-L9XuqI5.png" alt="LGPE_Verification" />
+To make sure that the setup is correct after doing all the steps, go to virus &amp; threat protection settings. If it shows <strong>This setting is manage by your administrator</strong> and the <strong>Real-time protection</strong> is <strong>off</strong>, the setup should be perfectly fine.</p>
+
+<hr />
+
+<h2 id="machine-snapshot">Machine Snapshot</h2>
+
+<p><img src="/img/projects/soc-playground/30-MS1Tqm1.png" alt="Snapshot" />
+Don’t forget to make a <strong>snapshot</strong> of all the machines</p>
+
+<hr />
+
+<h2 id="elastic-integration">Elastic Integration</h2>
+
+<p>Now that all the virtual machines are ready, we need to integrate <strong>elastic</strong> into windows 11.</p>
+
+<p><a href="https://www.elastic.co/">https://www.elastic.co/</a></p>
+
+<p><img src="/img/projects/soc-playground/31-GahTr8X.png" alt="Snapshot" />
+Go to the website of elastic and <strong>sign up</strong> and start a free trial. Free trial lasts for 14 days and can be extended for 7 days.</p>
+
+<p><img src="/img/projects/soc-playground/32-qOHn99e.png" alt="Snapshot" />
+Create, Name and Open your hosted deployment.</p>
+
+<p><img src="/img/projects/soc-playground/33-Jxyq3OV.png" alt="Snapshot" />
+Click Setup guides at the top right corner</p>
+
+<p><img src="/img/projects/soc-playground/34-OQUQYhA.png" alt="Snapshot" />
+Click Detect threats in my data with SIEM</p>
+
+<p><img src="/img/projects/soc-playground/35-YirMscp.png" alt="Snapshot" />
+Click start</p>
+
+<p><img src="/img/projects/soc-playground/36-C4tqfSC.png" alt="Snapshot" />
+Add Elastic Defend in the integrations section</p>
+
+<p><img src="/img/projects/soc-playground/37-ikQiH3F.png" alt="Snapshot" />
+Click Install Elastic Agent</p>
+
+<p><img src="/img/projects/soc-playground/38-Lf8o0g5.png" alt="Snapshot" />
+Copy the windows powershell command provided by elastic defend integration</p>
+
+<p><img src="/img/projects/soc-playground/39-zFxJ8HI.png" alt="Snapshot" />
+Run powershell administrator and then paste and run the command you copied</p>
+
+<p><img src="/img/projects/soc-playground/40-O02FYMM.png" alt="Snapshot" />
+To verify your installation, there will be an agent enrollment confirmation that the agent you installed is good to go.</p>
+
+<p><img src="/img/projects/soc-playground/41-RmdkFrb.png" alt="Snapshot" />
+Go to edit integration section of elastic defend</p>
+
+<p><img src="/img/projects/soc-playground/42-dwUrbal.png" alt="Snapshot" />
+<strong>Disable</strong> all protections and set all protection level to <strong>detect</strong></p>
+
+<hr />
+
+<h2 id="zeek-integration">Zeek Integration</h2>
+
+<p><img src="/img/projects/soc-playground/43-FV1ytSU.png" alt="Snapshot" />
+Go back to integrations section to find <strong>zeek</strong></p>
+
+<p><img src="/img/projects/soc-playground/44-sy1Dbsz.png" alt="Snapshot" />
+Add zeek agent by copying the <strong>Linux</strong> Tar command</p>
+
+<p><img src="/img/projects/soc-playground/45-7W5HezV.png" alt="Snapshot" />
+Open a <strong>root bash</strong> and paste the command you copied</p>
+
+<h3 id="a-deploy-and-run-zeek">a. Deploy and Run Zeek</h3>
+
+<pre><code># Run Zeek
+└──╼ su
+└──╼ cd /opt/zeek/bin
+└──╼ ./zeekctl
+└──╼ deploy
+</code></pre>
+
+<h3 id="b-see-zeek-logs">b. See Zeek logs</h3>
+
+<pre><code># See updated Zeek logs
+└──╼ su
+└──╼ cd /opt/zeek/logs/current
+└──╼ cat conn.log
+└──╼ tail -f conn.log
+</code></pre>
+<hr />
+
+<h2 id="testing-elastic-siem">Testing Elastic SIEM</h2>
+
+<h3 id="a-running-powershell-commands">a. Running Powershell Commands</h3>
+
+<p><img src="/img/projects/soc-playground/46-F4Hy9MY.png" alt="Snapshot" /></p>
+
+<p><img src="/img/projects/soc-playground/47-yoQDHMI.png" alt="Snapshot" /></p>
+
+<h1 id="conclusion">Conclusion</h1>
+
+<p>As I conclude this blog I do hope that my SIEM Playground will help me remain proactive in the ever-evolving cybersecurity field. Peace!</p>
+
+
+        <hr style="visibility: hidden;">
+        <ul class="pager">
+          
+
+          
+          <li class="next">
+            <a
+              href="/projects/ctf-platform/"
+              data-toggle="tooltip"
+              data-placement="top"
+              title="Customized CTF Platform"
+            >
+              Next<br>
+              <span>Customized CTF Platform</span>
+            </a>
+          </li>
+          
+        </ul>
+        <hr style="visibility: hidden;">
+
+        <section class="author-profile">
+  <div class="info">
+    <div class="avatar">
+      <img src="/img/Main-CapyhaxLogo.jpg" />
+    </div>
+    <h1>Capyhax</h1>
+  </div>
+</section>
+
+
+        
+      </div>
+
+      <!-- Side Catalog Container -->
+      
+        <!-- Side Catalog Container -->
+<div class="col-lg-2 col-lg-offset-0 sidebar-container catalog-container">
+  <div class="side-catalog">
+    <hr class="hidden-sm hidden-xs" />
+    <h5>
+      <a class="catalog-toggle" href="#">CATALOG</a>
+    </h5>
+    <ul class="catalog-body"></ul>
+  </div>
+</div><link href="https://cdn.jsdelivr.net/npm/tocbot@4.10.0/dist/tocbot.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript">
+  function generateCatalog(selector) {
+    // links page
+    if ("post" == "links") {
+      _containerSelector = "div.link-list";
+    }
+    // interop with multilangual
+    else {
+      if ("" == "true") {
+        _containerSelector = "div.post-container.active";
+      } else {
+        _containerSelector = "div.post-container";
+      }
+    }
+
+    tocbot.init({
+      // Where to render the table of contents.
+      tocSelector: selector,
+      // Where to grab the headings to build the table of contents.
+      contentSelector: _containerSelector,
+      // Which headings to grab inside of the contentSelector element.
+      headingSelector: "h2, h3, h4, h5, h6",
+    });
+    return true;
+  }
+
+  generateCatalog(".catalog-body");
+
+  // toggle side catalog
+  $(".catalog-toggle").click(function (e) {
+    e.preventDefault();
+    $(".side-catalog").toggleClass("fold");
+  });
+</script>
+
+      
+    </div>
+  </div>
+</article>
+
+<script>
+  // Reading progress bar: 0% at the top of the page, 100% when the end of the post is on screen
+  (function () {
+    var bar = document.getElementById("reading-progress-bar");
+    var post = document.querySelector(".post-container");
+    if (!bar || !post) return;
+    var waiting = false;
+
+    function update() {
+      waiting = false;
+      var scrolled = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var postEnd = post.getBoundingClientRect().bottom + scrolled;
+      var distance = postEnd - window.innerHeight;
+      var progress = distance > 0 ? scrolled / distance : 1;
+      progress = Math.max(0, Math.min(1, progress));
+      bar.style.transform = "scaleX(" + progress + ")";
+    }
+
+    function schedule() {
+      if (waiting) return;
+      waiting = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    update();
+  })();
+</script>
+
+<!-- add support for mathjax by voleking-->
+
+
+<!-- support for chart and mermaid -->
+
+
+
+
+<!-- support for enhancement emoji -->
+
+
+
+  <!-- anchor.js: http://bryanbraun.github.io/anchorjs/ -->
+<script>
+  anchors.options = {
+    visible: "always",
+    placement: "right",
+    icon: "#",
+  };
+  anchors
+    .add()
+    .remove(".intro-header h1")
+    .remove(".subheading")
+    .remove(".sidebar-container h5");
+</script>
+<style>
+  /* place left on bigger screen */
+  @media all and (min-width: 800px) {
+    .anchorjs-link {
+      position: absolute;
+      left: -0.75em;
+      font-size: 1.1em;
+      margin-top: -0.1em;
+    }
+  }
+</style>
+
+
+
+
+
+      <!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <!-- SNS Link -->
+        <!-- 
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+ -->
+        <p class="copyright" style="margin-left: -6%;">
+          &copy; <a href="https://github.com/capy-hax" target="_blank">Capyhax</a> 2024-Present
+          <br>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- add dark / light mode switcher -->
+<!-- dark / light detection, borrowed from gridsome.org -->
+<script>
+  (function () {
+    window.__onThemeChange = function () {};
+    function setTheme(newTheme) {
+      window.__theme = newTheme;
+      preferredTheme = newTheme;
+      document.body.setAttribute("data-theme", newTheme);
+      window.__onThemeChange(newTheme);
+      setThemeIcon(newTheme);
+    }
+
+    var preferredTheme;
+    try {
+      preferredTheme = localStorage.getItem("theme");
+    } catch (err) {}
+
+    window.__setPreferredTheme = function (newTheme) {
+      setTheme(newTheme);
+      try {
+        localStorage.setItem("theme", newTheme);
+      } catch (err) {}
+    };
+
+    var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    darkQuery.addListener(function (e) {
+      window.__setPreferredTheme(e.matches ? "dark" : "light");
+    });
+
+    setTheme(preferredTheme || (darkQuery.matches ? "dark" : "light"));
+  })();
+</script>
+<!-- Theme JavaScript -->
+<script src="/js/gungnir/gungnir.min.js"></script>
+
+
+<!-- Service Worker -->
+
+<script src="/js/gungnir/sw-registration.js"></script>
+<script src="/js/gungnir/snackbar.js"></script>
+
+
+
+
+
+
+<!--fastClick.js -->
+<script>
+  var $nav = document.querySelector("nav");
+  if($nav) FastClick.attach($nav);
+</script>
+
+
+<!-- Google Analytics -->
+
+
+
+<!-- Baidu Tongji -->
+
+
+
+<!-- Multi-Lingual -->
+
+
+    </div>
+
+    <!-- modify styles of navbar on mobile -->
+    <div class="mobile-nav">
+  <div class="mobile-menu-avatar">
+    <div class="avatar-container">
+      <img src="/img/header-avatar.jpg">
+    </div>
+  </div>
+
+  <p class="mobile-menu-heading"><a href="https://www.google.com/">Meow?</a></p>
+
+  
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+
+  <ul>
+    
+    <li>
+      
+      <a href="/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-home fa-lg faa-wrench"></i>
+        
+        Home
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-user fa-lg faa-wrench"></i>
+        
+        profile
+      </a>
+
+      
+      <ul class="sub-menu">
+        
+        <li>
+          <a href="/about/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          About
+          </a>
+        </li>
+        
+        <li>
+          <a href="/projects/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          Projects
+          </a>
+        </li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      
+      <a href="/archive/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-folder fa-lg faa-wrench"></i>
+        
+        Archive
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a href="/links/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-link fa-lg faa-wrench"></i>
+        
+        Links
+      </a>
+
+      
+    </li>
+    
+
+    <li>
+      <a id="mobile-search-btn" class="faa-parent animated-hover">
+        <i class="fas fa-search fa-lg faa-wrench"></i> Search
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+    <!-- support search -->
+    <div id="search" class="search-page">
+  <i class="search-close fas fa-chevron-down"></i>
+  <p class="search-title text-center"></p>
+
+  <div class="input">
+    <input
+      id="search-input"
+      type="text"
+      class="search-field"
+      placeholder="Just search ..."
+      style="background-color: transparent"
+    />
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+<script>
+  // simple-jekyll-search.js
+  SimpleJekyllSearch({
+    searchInput: document.getElementById("search-input"),
+    resultsContainer: document.getElementById("search-results"),
+    json: "/search.json",
+    searchResultTemplate:
+      '<li class="result-item item"><a href="{url}" title="{desc}"><div class="result-item-title">{title}</div><div class="result-item-subtitle">{subtitle}</div></a></li>',
+    noResultsText:
+      '<li class="result-item item"><div class="result-item-title">No Results</div></li>',
+    limit: 20,
+    fuzzy: false,
+  });
+
+  function autoFocus() {
+    setTimeout(function () {
+      document.querySelector(".search-page input").focus();
+    }, 400);
+  }
+
+  // open search page
+  $("#search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // open search page (mobile)
+  $("#mobile-search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // close search page
+  $(".search-close").click(function () {
+    $(".search-page").toggleClass("open");
+  });
+</script>
+
+
+  <!-- Migrate from head to bottom, no longer block render and still work -->
+  </body>
+</html>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A blog dedicated to professional growth">
+  <meta name="keywords"  content="">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PH Smishing Campaign - Capyhax Blogs">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Key Takeaways
+
+">
+  
+  <meta property="article:published_time" content="2025-10-26T00:00:00Z">
+  
+  
+  
+  <meta property="article:tag" content="Threat Research">
+  
+  
+  <meta property="og:image" content="https://capy-hax.github.io/img/in-post/2025-10-26/header.png">
+  <meta property="og:url" content="https://capy-hax.github.io/2025/10/26/PH-Smishing-Campaign/">
+  <meta property="og:site_name" content="Capyhax Blogs">
+
+  <!-- Card shown when a link is shared on X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://capy-hax.github.io/img/in-post/2025-10-26/header.png">
+
+  <title>PH Smishing Campaign - Capyhax Blogs</title>
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/pwa/manifest.json">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="/img/favicon.svg">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://capy-hax.github.io/2025/10/26/PH-Smishing-Campaign/"><!-- Bootstrap Core CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.2/dist/css/bootstrap.min.css">
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,500"/>
+
+  <!-- Custom Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.12.1/css/all.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Font Awesome Animation -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome-animation@0.2.1/dist/font-awesome-animation.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/gungnir.css">
+
+  <!-- ga & ba script hoook -->
+  <script></script><!-- I have compressed all js dependencies into `lib.min.js` using jsDelivr -->
+  <script src="/js/lib.min.js"></script>
+</head>
+
+
+  <!-- hack iOS CSS :active style -->
+  <body ontouchstart="">
+    <!-- menu button -->
+    <div class="menu-btn-container">
+  <div class="menu-btn-wrapper">
+    <div class="menu-btn">
+      <div class="menu-btn-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="menu-text"></div>
+      <svg class="menu-svg">
+        <circle class="menu-border" cx="50%" cy="50%" r="48%"></circle>
+      </svg>
+    </div>
+    <div class="menu-btn-child-wrapper">
+      <div class="menu-btn-child" id="menu-theme-btn">
+        <span class="fa icon-theme"></span>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('bottom')">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('top')">
+        <i class="fas fa-chevron-up"></i>
+      </div>
+      
+      
+      <div class="menu-btn-child" id="menu-toc-btn">
+        <i class="fas fa-list-ul"></i>
+      </div>
+      
+      
+      <div class="menu-btn-child" id="menu-navbar-btn">
+        <i class="far fa-window-restore"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  // open menu
+  $(".menu-btn").click(function () {
+    $(".menu-btn-container").toggleClass("open");
+  });
+
+  // open navbar
+  $("#menu-navbar-btn").click(function () {
+    mobileNavToggle();
+  });
+
+  // open catalog
+  $("#menu-toc-btn").click(function () {
+    $(".side-catalog").toggleClass("open");
+  });
+
+  // set theme icon in menu
+  function setThemeIcon(newTheme) {
+    const icons = {
+      light: '"\\f185"',
+      dark: '"\\f186"',
+      sepia: '"\\f0f4"',
+    };
+    $("#menu-theme-btn").append(
+      "<style>.icon-theme:before{content:" + icons[newTheme] + "}</style>"
+    );
+  }
+
+  function toggleTheme() {
+    const themes = ["light", "dark", "sepia"];
+    // get current theme
+    const currentTheme = window.__theme;
+    const currentIndex = themes.indexOf(currentTheme);
+    // set next theme
+    const nextIndex = (currentIndex + 1) % themes.length;
+    const nextTheme = themes[nextIndex];
+    window.__setPreferredTheme(nextTheme);
+    setThemeIcon(nextTheme);
+  }
+
+  // change theme
+  $("#menu-theme-btn").click(function () {
+    toggleTheme();
+  });
+</script>
+
+
+    <div class="main-container">
+      <!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top invert">
+
+  <div class="container-fluid">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header page-scroll">
+      <!-- navbar toggle for old mobile menu button (by Hux) -->
+      <!-- <button type="button" class="navbar-toggle">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button> -->
+      <a class="navbar-brand" href="/">$ cd /home/</a>
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div id="huxblog_navbar">
+      <div class="navbar-collapse">
+        <ul class="nav navbar-nav navbar-right">
+          
+          <li>
+            
+            <a href="/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-home fa-lg faa-wrench"></i>
+              
+              Home
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-user fa-lg faa-wrench"></i>
+              
+              profile
+            </a>
+            
+            <ul class="sub-menu">
+              
+              <li>
+                <a href="/about/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                About
+                </a>
+              </li>
+              
+              <li>
+                <a href="/projects/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                Projects
+                </a>
+              </li>
+              
+            </ul>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/archive/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-folder fa-lg faa-wrench"></i>
+              
+              Archive
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/links/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-link fa-lg faa-wrench"></i>
+              
+              Links
+            </a>
+            
+          </li>
+          
+
+          <li>
+            <a id="search-btn" class="faa-parent animated-hover">
+              <i class="fas fa-search fa-lg faa-wrench"></i> Search
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- /.navbar-collapse -->
+  </div>
+  <!-- /.container -->
+</nav>
+
+<!-- Old Mobile Navbar Script (By Hux) -->
+<!-- <script>
+  // Drop Bootstarp low-performance Navbar
+  // Use customize navbar with high-quality material design animation
+  // in high-perf jank-free CSS3 implementation
+  var $body   = document.body;
+  var $toggle = document.querySelector(".navbar-toggle");
+  var $navbar = document.querySelector("#huxblog_navbar");
+  var $collapse = document.querySelector(".navbar-collapse");
+
+  var __HuxNav__ = {
+    close: function() {
+      $navbar.className = " ";
+      // wait until animation end.
+      setTimeout(function() {
+        // prevent frequently toggle
+        if($navbar.className.indexOf("in") < 0) {
+          $collapse.style.height = "0px"
+        }
+      },400)
+    },
+    open: function() {
+      $collapse.style.height = "auto"
+      $navbar.className += " in";
+    }
+  }
+
+  // Bind Event
+  $toggle.addEventListener("click", function(e) {
+    if ($navbar.className.indexOf("in") > 0) {
+      __HuxNav__.close()
+    } else {
+      __HuxNav__.open()
+    }
+  })
+
+  /**
+    * Since Fastclick is used to delegate "touchstart" globally
+    * to hack 300ms delay in iOS by performing a fake "click",
+    * Using "e.stopPropagation" to stop "touchstart" event from
+    * $toggle/$collapse will break global delegation.
+    *
+    * Instead, we use a "e.target" filter to prevent handler
+    * added to document close HuxNav.
+    *
+    * Also, we use "click" instead of "touchstart" as compromise
+    */
+  document.addEventListener("click", function(e){
+    if(e.target == $toggle) return;
+    if(e.target.className == "icon-bar") return;
+    __HuxNav__.close();
+  })
+</script> -->
+
+
+      <!-- Image to hack wechat -->
+<!-- <img src="/img/in-post/2025-10-26/header.png" width="0" height="0"> -->
+
+<!-- Reading progress bar: fills as the reader scrolls through the post -->
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
+
+<!-- Post Header -->
+
+
+<style type="text/css">
+  header.intro-header{
+    position: relative;
+    background-image: url('/img/in-post/2025-10-26/header.png');
+    background: ;
+  }
+
+  
+</style>
+
+
+
+
+
+
+
+<header class="intro-header style-text" >
+
+  <div class="header-mask"></div>
+  
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <div class="post-heading">
+          <div class="tags">
+            
+            <a class="tag" href="/archive/?tag=Threat+Research" title="Threat Research">Threat Research</a>
+            
+          </div>
+          <h1>PH Smishing Campaign</h1>
+          
+          <h2 class="subheading">SMS Blaster / IMSI Catcher</h2>
+          
+          <span class="meta">Posted by Capyhax on October 26, 2025 &middot; 11 min read</span>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Post Content -->
+<article>
+  <div class="container">
+    <div class="row">
+      <!-- Post Container -->
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 post-container">
+        <!-- Multi-Lingual -->
+        
+
+        <h2 id="key-takeaways">Key Takeaways</h2>
+
+<ul>
+  <li>In early September 2024, subtle reports and social media posts began circulating, asking  whether Philippine Telecommunications and E-wallets had been hacked. This began as mobile phone users are receiving smishing texts from legitimate service providers, raising concerns about a potential breach.</li>
+  <li>As the holiday season approached, from October to December 2024, reports of smishing attacks surged. Numerous people reported unauthorized access to their E-wallets, transferring their money to other accounts they don’t own.</li>
+  <li>Behind these attacks, IMSI catchers and SMS blasters are involved. The timing of the smishing attack also seems to be planned, as the holiday season and “BER” months are when people usually have extra cash from bonuses and are out in shopping malls, an environment where SMS blasters are most effective. The use of these techniques and tools suggests a highly coordinated and well-executed operation, which makes it seem like a coordinated cybercrime group is involved.</li>
+  <li>Following late 2024 to early 2025, users have been made aware by government entities such as the National Telecommunications Commission (NTC), and different telecommunications companies that such attacks are possible.</li>
+</ul>
+
+<p><img src="/img/in-post/2025-10-26/header.png" alt="High-Level Technical Analysis Diagram" /></p>
+
+<h2 id="case-summary">Case Summary</h2>
+
+<p>The purpose of this report is to raise awareness about the smishing campaign that took early September 2024 up till now October 2025. This campaign appears to be a large-scale, targeted attack aimed at mobile phone users.</p>
+
+<p>the diagram above illustrates a broader view on how the smishing group operates.
+The smishing operation starts by deploying the main tool for the campaign, SMS Blaster and IMSI Catcher, which are typically concealed inside a vehicle, usually a black-tinted van, so that the operation stays hidden. The operators then drive around, downgrading phone signals from 5G/4G to 2G, then sending out the smishing links to people’s mobile phones in the area. 
+The smishing texts being sent creates a sense of urgency, making victims think they’re getting free reward points, their funds are being transferred, or that their SIM cards are about to be disabled if they don’t respond quickly. In reality, they’re just being lured to click on a fraud/fake link that looks and feels like the original/legitimate websites it is impersonating. 
+Once the victim clicks, they’re prompted to enter their personal information, which the attackers can steal and use for their own gain. With the stolen information, the attackers can:</p>
+
+<ol>
+  <li>Commit Identity Theft</li>
+  <li>Manipulate Victims with Additional Scams</li>
+  <li>Sell the Stolen Data on black markets</li>
+  <li>Threaten Victims with Blackmail or Extortion</li>
+  <li>Create Fraudulent Accounts or Open Credit Cards</li>
+  <li>Carry Out Unauthorized Financial Transactions or Purchases</li>
+</ol>
+
+<p>After collecting personal information, the user is prompted to enter their bank account credentials. When submitted, the browser opens a WebSocket connection to the attacker’s server. The WebSocket maintains an open connection, which the attacker can abuse to capture additional data and mimic the device when logging into the user’s real bank. This explains why money can be withdrawn quickly as the hacker can steal credentials and log into the victim’s bank account in real time.</p>
+
+<p>Some users may recognize the phishing attempt and report it to security analysts. However, cybersecurity analysts usually use workstations for analysis. As a result, when they access the phishing link from a desktop, it redirects them to the legitimate site, making the link appear safe. The website deployed by the hacker checks the browser’s user agent or the screen size. Meaning, If accessed from a mobile device, it leads to the malicious site, but when accessed using a desktop, it results in a redirection to the legitimate site, effectively masking the malicious intent.</p>
+
+<p><img src="/img/in-post/2025-10-26/image2.jpg" alt="Simplified Diagram" /></p>
+
+<p>For a much simpler explanation, the diagram above demonstrates how cybercrime groups behind the smishing campaign exploit the fact that mobile phones automatically connect to the nearest cell tower. This connection process is used to deliver malicious links to users, which are sent via SMS.</p>
+
+<p>Once the victim clicks on the malicious link sent to their mobile device, they are redirected to a website that closely mimics the original/legitimate website, making it appear authentic at first glance. This deceptive website is designed with the sole purpose of tricking individuals into entering sensitive financial information such as bank account credentials, passwords, and other personal details. By creating a nearly identical replica of trusted websites, hackers can easily steal valuable information from unsuspecting victims.</p>
+
+<hr />
+
+<h2 id="surface-level-analysis">Surface-Level Analysis</h2>
+
+<p><img src="/img/in-post/2025-10-26/image3.jpg" alt="SmishP1" /></p>
+
+<p>The image above shows how an SMS prompts the user to click on a smishing link by creating a sense of urgency, warning that their points will expire and they’ll need to redeem the points fast. This SMS may appear real to regular users because it comes directly from a legitimate bank, unaware that hackers can spoof the sender using a specialized device to make it look authentic. Clicking the link will redirect the user to a smishing site that closely mimics the real banking website.</p>
+
+<p><img src="/img/in-post/2025-10-26/image4.jpg" alt="SmishP2" /></p>
+
+<p>The smishing requests personal information such as full name, address, city, state, zip code, email and telephone number. There are many things that hackers can use with this stolen information, such as identity theft, opening fraudulent bank accounts, loans or selling your information on black markets for further misuse. This can lead to financial loss, reputational damage, and unauthorized transactions using the victim’s name.</p>
+
+<p><img src="/img/in-post/2025-10-26/image5.jpg" alt="LinkRedirection" /></p>
+
+<p>Some users may be observant and will notice that this is a phishing attempt and report it to cybersecurity analysts. But when analysts visit and analyze the URL, they will be redirected to the legitimate website being impersonated by the smishing campaign. This redirection can cause confusion, making analysts believe that the reported link is harmless. As a result, the phishing incident may be dismissed as a false positive, allowing the campaign to continue further.</p>
+
+<p><img src="/img/in-post/2025-10-26/image6.jpg" alt="SmishingExamples" /></p>
+
+<p>The screenshot above illustrates how hackers impersonate different organizations (banks, government agencies, e‑wallet providers, and telecommunications companies), making their messages appear to originate from legitimate sources.</p>
+
+<p><img src="/img/in-post/2025-10-26/image7.jpg" alt="Warnings" /></p>
+
+<p>Heed to the warnings of Telecom companies and government agencies, as they are actively sending out texts to combat smishing threats by issuing public warnings and security advisories. These efforts are there to raise awareness and help users recognize and avoid the smishing links being sent. Please do not ignore these warnings, and always verify the authenticity of links before clicking or sharing any personal information.</p>
+
+<hr />
+
+<h2 id="adversarial-tools">Adversarial Tools</h2>
+<h3 id="imsi-catcher">IMSI Catcher</h3>
+<p><img src="/img/in-post/2025-10-26/image8.jpg" alt="Imsi Catcher" /></p>
+
+<p>An IMSI catcher is a surveillance device that mimics legitimate cell towers to trick nearby mobile phones into connecting to it. Once connected, the device can collect phone metadata such as the IMSI (International Mobile Subscriber Identity), IMEI (device ID), SMS metadata, and sometimes even intercept communication, depending on device sophistication. Here’s a youtube video from ROOTCON 2024 by Cellular Assault Village, explaining how both voice calls and SMS messages can be intercepted showing how these vulnerabilities lurk within our everyday mobile phone usage.</p>
+<pre><code class="language-bash">https://www.youtube.com/watch?v=ZjgPgRXOqfg
+</code></pre>
+<p>An IMSI catcher can force the phone to downgrade from 5G/4G to 2G by sending messages that claim higher network types are unavailable. Since 2G lacks encryption and mutual authentication, the attacker can intercept calls, texts, and capture the device’s IMSI (SIM ID). This downgrade allows exploitation of the older network’s weak security.</p>
+
+<h3 id="sms-blaster">SMS Blaster</h3>
+<p><img src="/img/in-post/2025-10-26/image9.jpg" alt="Sms Blaster" /></p>
+
+<p>An SMS blaster is a tool used to send large volumes of SMS messages to multiple recipients simultaneously. Here’s an article regarding how SMS Blasters were being abused in <strong>Thailand</strong> to send out phishing messages that states “Your 9,268 points are about to expire! Hurry up and redeem your gift now”. This was followed by a URL for a phishing website.</p>
+
+<pre><code class="language-bash">https://commsrisk.com/police-find-sms-blaster-that-sent-a-million-smishing-messages-in-3-days/
+</code></pre>
+<hr />
+
+<h2 id="sms-phishing-map">SMS Phishing Map</h2>
+
+<p><img src="/img/in-post/2025-10-26/image10.jpg" alt="Smishing Map" /></p>
+
+<p>For awareness, the map above highlights locations where I have <strong>personally</strong> received these smishing messages. These fraudulent texts are currently impersonating different sectors such as Banking, Telecommunications and Government Entities. However, the list of targeted sectors may expand or change in the future.</p>
+
+<p>Companies being impersonated are mentioned in this youtube video below for additional awareness:</p>
+<pre><code class="language-bash">https://www.youtube.com/watch?v=wO4CFXAfRDk 
+</code></pre>
+
+<p>Another video shows Filipinos being hired by Chinese employers to drive daily for 3,000 PHP, unaware that text blasters and IMSI catchers are hidden in the back of the car, sending smishing messages to mobile phones:</p>
+<pre><code class="language-bash">https://www.youtube.com/watch?v=2JtZdP1TIBE 
+</code></pre>
+<hr />
+
+<h2 id="in-depth-analysis">In-Depth Analysis</h2>
+
+<p><img src="/img/in-post/2025-10-26/image11.jpg" alt="Time Sent" /></p>
+
+<p>Checking to see if there’s a way to differentiate fraudulent texts from legitimate ones, you can notice that the time sent for fraudulent texts is 1/1/70. 1/1/70 refers to the Unix epoch (January 1, 1970). I searched further and it seems that it is related to complementary metal–oxide–semiconductor (CMOS) on motherboards, which stores system settings such as the date and time.</p>
+
+<p>This is just a theory, but since IMSI catchers and SMS blasters are often powered by car batteries or other large batteries when they are outside, they lack the real time clock capability of a CMOS, hence the 1/1/70 sent date. I tested this out further and unfortunately, text metadata are visible only on Android phones. iPhones don’t expose that metadata as far as I’m aware.</p>
+
+<p><img src="/img/in-post/2025-10-26/image12.jpg" alt="Mismatch Title and URL + Obfuscated Code" /></p>
+
+<p>As seen in the image above, the title displays “Globe Telecom,” but the site being impersonated is “BPI”, which shows obvious red flags. Another clear warning sign is the presence of highly obfuscated code, indicating that the creator is deliberately trying to prevent the site from being analyzed or to delay and complicate the analysis process.</p>
+
+<p><img src="/img/in-post/2025-10-26/image13.jpg" alt="Shodan Search" /></p>
+
+<p>Checking further, an IP address can be seen serving the website, as well as the server used to host it. Looking up the IP Address on Shodan shows that the ISP is listed as <strong>“Tencent Building, Kejizhongyi Avenue”</strong> Further verification confirms that this ISP is based in <strong>China</strong>.</p>
+
+<p><img src="/img/in-post/2025-10-26/image14.jpg" alt="Subtle Chinese Characters" /></p>
+
+<p>Further review of the code reveals subtle Chinese characters within it. This suggests that the smishing campaign may be linked to <strong>China</strong>, especially considering recent reports of <strong>Chinese nationals</strong> being apprehended with <strong>IMSI catchers</strong>, one of the main tools used in this campaign.</p>
+
+<pre><code class="language-bash">https://www.youtube.com/watch?v=6JLot0DLIoA 
+</code></pre>
+
+<p>There are also news and reports that a Philippine Offshore Gaming Operator (POGO) facility was raided, and IMSI catchers were discovered during the operation. POGOs are <strong>predominantly Chinese-backed and employ a large number of Chinese nationals.</strong></p>
+
+<pre><code class="language-bash">https://www.youtube.com/watch?v=iSs6NtJ6zCc 
+</code></pre>
+
+<p><img src="/img/in-post/2025-10-26/image15.jpg" alt="WebSockets Connection" /></p>
+
+<p>Checking the code further, we can see a request URL “wss://”, meaning that websockets are being used. WebSockets is a legitimate protocol that enables real-time, two-way communication between a client and a server. They’re commonly used for purposes like live chat, notifications, or real-time data updates. But in this case, WebSockets are likely abused for smishing or credential-stealing.</p>
+
+<p>WebSockets start with an HTTP handshake (the GET request with status code 101 “Switching Protocols”). This upgrades the connection to a persistent, bidirectional channel. Unlike regular HTTP requests, which are stateless and close after a response, <strong>WebSockets stay open, allowing continuous data exchange without repeated requests</strong>.</p>
+
+<p><img src="/img/in-post/2025-10-26/image16.jpg" alt="WebSockets Connection Part 2" /></p>
+
+<p>WebSockets are seen to be abused at the end of the smishing website, where victims are asked to enter their banking credentials. When the victim submits the form, the data is sent to the attacker’s server via a WebSocket connection. This WebSocket maintains an open connection to the client, which the attacker can abuse by capturing additional data and mimicking the victim’s device into logging in their real bank or e-wallet account.</p>
+
+<p><img src="/img/in-post/2025-10-26/image17.jpg" alt="Automated Money Withdrawal" /></p>
+
+<p>WebSockets could explain why money can be withdrawn quickly, as hackers can steal credentials in real time using the “wss://”, which connects to a backend server coordinating the attack and relaying your bank credentials to a bot or script that automatically logs into your bank/e-wallet and siphons your money away. This setup allows the attacker to scale their operation, <strong>handling multiple victims simultaneously</strong> while keeping their infrastructure hidden.</p>
+
+<hr />
+
+<h2 id="mitre-attck-enterprise">MITRE ATT&amp;CK Enterprise</h2>
+
+<pre><code class="language-bash">Phishing - T1566 
+Stage Capabilities: Link Target - T1608.005 
+Impersonation - T1656
+Input Capture - T1056
+Application Layer Protocol: Web Protocols - T1071.001
+Financial Theft - T1657
+</code></pre>
+
+<h2 id="mitre-attck-mobile-matrix">MITRE ATT&amp;CK Mobile Matrix</h2>
+<pre><code class="language-bash">Phishing - T1660
+Input Capture - T1417
+System Information Discovery - T1426
+Web Service: Bidirectional Communication - T1481.002
+Call Control - T1616 
+SMS Control - T1582 
+</code></pre>
+
+<hr />
+
+<h2 id="recommendations">Recommendations</h2>
+
+<ol>
+  <li>Inspect the metadata of incoming text messages. The presence of a Unix epoch timestamp “1/1/1970” indicates a high probability of a smishing attempt.</li>
+  <li>Deactivate/disable cellular features that allow automatic fallback to a vulnerable legacy networks (2G/3G) when modern signaling (4G/5G) drops.</li>
+  <li>Maintain awareness by regularly checking cybersecurity advisories, industry research and community blogposts. Always stay informed!</li>
+</ol>
+
+
+        <hr style="visibility: hidden;">
+        <ul class="pager">
+          
+          <li class="previous">
+            <a
+              href="/2025/02/12/Fake-CAPTCHA-Campaign/"
+              data-toggle="tooltip"
+              data-placement="top"
+              title="Fake CAPTCHA Campaign"
+            >
+              Previous<br>
+              <span>Fake CAPTCHA Campaign</span>
+            </a>
+          </li>
+          
+
+          
+        </ul>
+        <hr style="visibility: hidden;">
+
+        <section class="author-profile">
+  <div class="info">
+    <div class="avatar">
+      <img src="/img/Main-CapyhaxLogo.jpg" />
+    </div>
+    <h1>Capyhax</h1>
+  </div>
+</section>
+
+
+        
+      </div>
+
+      <!-- Side Catalog Container -->
+      
+        <!-- Side Catalog Container -->
+<div class="col-lg-2 col-lg-offset-0 sidebar-container catalog-container">
+  <div class="side-catalog">
+    <hr class="hidden-sm hidden-xs" />
+    <h5>
+      <a class="catalog-toggle" href="#">CATALOG</a>
+    </h5>
+    <ul class="catalog-body"></ul>
+  </div>
+</div><link href="https://cdn.jsdelivr.net/npm/tocbot@4.10.0/dist/tocbot.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript">
+  function generateCatalog(selector) {
+    // links page
+    if ("post" == "links") {
+      _containerSelector = "div.link-list";
+    }
+    // interop with multilangual
+    else {
+      if ("" == "true") {
+        _containerSelector = "div.post-container.active";
+      } else {
+        _containerSelector = "div.post-container";
+      }
+    }
+
+    tocbot.init({
+      // Where to render the table of contents.
+      tocSelector: selector,
+      // Where to grab the headings to build the table of contents.
+      contentSelector: _containerSelector,
+      // Which headings to grab inside of the contentSelector element.
+      headingSelector: "h2, h3, h4, h5, h6",
+    });
+    return true;
+  }
+
+  generateCatalog(".catalog-body");
+
+  // toggle side catalog
+  $(".catalog-toggle").click(function (e) {
+    e.preventDefault();
+    $(".side-catalog").toggleClass("fold");
+  });
+</script>
+
+      
+    </div>
+  </div>
+</article>
+
+<script>
+  // Reading progress bar: 0% at the top of the page, 100% when the end of the post is on screen
+  (function () {
+    var bar = document.getElementById("reading-progress-bar");
+    var post = document.querySelector(".post-container");
+    if (!bar || !post) return;
+    var waiting = false;
+
+    function update() {
+      waiting = false;
+      var scrolled = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var postEnd = post.getBoundingClientRect().bottom + scrolled;
+      var distance = postEnd - window.innerHeight;
+      var progress = distance > 0 ? scrolled / distance : 1;
+      progress = Math.max(0, Math.min(1, progress));
+      bar.style.transform = "scaleX(" + progress + ")";
+    }
+
+    function schedule() {
+      if (waiting) return;
+      waiting = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    update();
+  })();
+</script>
+
+<!-- add support for mathjax by voleking-->
+
+
+<!-- support for chart and mermaid -->
+
+
+
+
+<!-- support for enhancement emoji -->
+
+
+
+  <!-- anchor.js: http://bryanbraun.github.io/anchorjs/ -->
+<script>
+  anchors.options = {
+    visible: "always",
+    placement: "right",
+    icon: "#",
+  };
+  anchors
+    .add()
+    .remove(".intro-header h1")
+    .remove(".subheading")
+    .remove(".sidebar-container h5");
+</script>
+<style>
+  /* place left on bigger screen */
+  @media all and (min-width: 800px) {
+    .anchorjs-link {
+      position: absolute;
+      left: -0.75em;
+      font-size: 1.1em;
+      margin-top: -0.1em;
+    }
+  }
+</style>
+
+
+
+
+
+      <!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <!-- SNS Link -->
+        <!-- 
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+ -->
+        <p class="copyright" style="margin-left: -6%;">
+          &copy; <a href="https://github.com/capy-hax" target="_blank">Capyhax</a> 2024-Present
+          <br>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- add dark / light mode switcher -->
+<!-- dark / light detection, borrowed from gridsome.org -->
+<script>
+  (function () {
+    window.__onThemeChange = function () {};
+    function setTheme(newTheme) {
+      window.__theme = newTheme;
+      preferredTheme = newTheme;
+      document.body.setAttribute("data-theme", newTheme);
+      window.__onThemeChange(newTheme);
+      setThemeIcon(newTheme);
+    }
+
+    var preferredTheme;
+    try {
+      preferredTheme = localStorage.getItem("theme");
+    } catch (err) {}
+
+    window.__setPreferredTheme = function (newTheme) {
+      setTheme(newTheme);
+      try {
+        localStorage.setItem("theme", newTheme);
+      } catch (err) {}
+    };
+
+    var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    darkQuery.addListener(function (e) {
+      window.__setPreferredTheme(e.matches ? "dark" : "light");
+    });
+
+    setTheme(preferredTheme || (darkQuery.matches ? "dark" : "light"));
+  })();
+</script>
+<!-- Theme JavaScript -->
+<script src="/js/gungnir/gungnir.min.js"></script>
+
+
+<!-- Service Worker -->
+
+<script src="/js/gungnir/sw-registration.js"></script>
+<script src="/js/gungnir/snackbar.js"></script>
+
+
+
+
+
+
+<!--fastClick.js -->
+<script>
+  var $nav = document.querySelector("nav");
+  if($nav) FastClick.attach($nav);
+</script>
+
+
+<!-- Google Analytics -->
+
+
+
+<!-- Baidu Tongji -->
+
+
+
+<!-- Multi-Lingual -->
+
+
+    </div>
+
+    <!-- modify styles of navbar on mobile -->
+    <div class="mobile-nav">
+  <div class="mobile-menu-avatar">
+    <div class="avatar-container">
+      <img src="/img/header-avatar.jpg">
+    </div>
+  </div>
+
+  <p class="mobile-menu-heading"><a href="https://www.google.com/">Meow?</a></p>
+
+  
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+
+  <ul>
+    
+    <li>
+      
+      <a href="/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-home fa-lg faa-wrench"></i>
+        
+        Home
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-user fa-lg faa-wrench"></i>
+        
+        profile
+      </a>
+
+      
+      <ul class="sub-menu">
+        
+        <li>
+          <a href="/about/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          About
+          </a>
+        </li>
+        
+        <li>
+          <a href="/projects/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          Projects
+          </a>
+        </li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      
+      <a href="/archive/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-folder fa-lg faa-wrench"></i>
+        
+        Archive
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a href="/links/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-link fa-lg faa-wrench"></i>
+        
+        Links
+      </a>
+
+      
+    </li>
+    
+
+    <li>
+      <a id="mobile-search-btn" class="faa-parent animated-hover">
+        <i class="fas fa-search fa-lg faa-wrench"></i> Search
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+    <!-- support search -->
+    <div id="search" class="search-page">
+  <i class="search-close fas fa-chevron-down"></i>
+  <p class="search-title text-center"></p>
+
+  <div class="input">
+    <input
+      id="search-input"
+      type="text"
+      class="search-field"
+      placeholder="Just search ..."
+      style="background-color: transparent"
+    />
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+<script>
+  // simple-jekyll-search.js
+  SimpleJekyllSearch({
+    searchInput: document.getElementById("search-input"),
+    resultsContainer: document.getElementById("search-results"),
+    json: "/search.json",
+    searchResultTemplate:
+      '<li class="result-item item"><a href="{url}" title="{desc}"><div class="result-item-title">{title}</div><div class="result-item-subtitle">{subtitle}</div></a></li>',
+    noResultsText:
+      '<li class="result-item item"><div class="result-item-title">No Results</div></li>',
+    limit: 20,
+    fuzzy: false,
+  });
+
+  function autoFocus() {
+    setTimeout(function () {
+      document.querySelector(".search-page input").focus();
+    }, 400);
+  }
+
+  // open search page
+  $("#search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // open search page (mobile)
+  $("#mobile-search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // close search page
+  $(".search-close").click(function () {
+    $(".search-page").toggleClass("open");
+  });
+</script>
+
+
+  <!-- Migrate from head to bottom, no longer block render and still work -->
+  </body>
+</html>

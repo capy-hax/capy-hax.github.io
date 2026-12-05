@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A blog dedicated to professional growth">
+  <meta name="keywords"  content="">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Iteration - Capyhax Blogs">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Monologue
+
+">
+  
+  <meta property="article:published_time" content="2022-09-10T00:00:00Z">
+  
+  
+  
+  <meta property="article:tag" content="Pondering">
+  
+  
+  <meta property="og:image" content="https://capy-hax.github.io/img/in-post/2022-09-10/header.jpg">
+  <meta property="og:url" content="https://capy-hax.github.io/2022/09/10/Iteration/">
+  <meta property="og:site_name" content="Capyhax Blogs">
+
+  <!-- Card shown when a link is shared on X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://capy-hax.github.io/img/in-post/2022-09-10/header.jpg">
+
+  <title>Iteration - Capyhax Blogs</title>
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/pwa/manifest.json">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="/img/favicon.svg">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://capy-hax.github.io/2022/09/10/Iteration/"><!-- Bootstrap Core CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.2/dist/css/bootstrap.min.css">
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,500"/>
+
+  <!-- Custom Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.12.1/css/all.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Font Awesome Animation -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome-animation@0.2.1/dist/font-awesome-animation.min.css" rel="stylesheet" type="text/css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/gungnir.css">
+
+  <!-- ga & ba script hoook -->
+  <script></script><!-- I have compressed all js dependencies into `lib.min.js` using jsDelivr -->
+  <script src="/js/lib.min.js"></script>
+</head>
+
+
+  <!-- hack iOS CSS :active style -->
+  <body ontouchstart="">
+    <!-- menu button -->
+    <div class="menu-btn-container">
+  <div class="menu-btn-wrapper">
+    <div class="menu-btn">
+      <div class="menu-btn-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="menu-text"></div>
+      <svg class="menu-svg">
+        <circle class="menu-border" cx="50%" cy="50%" r="48%"></circle>
+      </svg>
+    </div>
+    <div class="menu-btn-child-wrapper">
+      <div class="menu-btn-child" id="menu-theme-btn">
+        <span class="fa icon-theme"></span>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('bottom')">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="menu-btn-child" onclick="smoothTo('top')">
+        <i class="fas fa-chevron-up"></i>
+      </div>
+      
+      
+      <div class="menu-btn-child" id="menu-toc-btn">
+        <i class="fas fa-list-ul"></i>
+      </div>
+      
+      
+      <div class="menu-btn-child" id="menu-navbar-btn">
+        <i class="far fa-window-restore"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  // open menu
+  $(".menu-btn").click(function () {
+    $(".menu-btn-container").toggleClass("open");
+  });
+
+  // open navbar
+  $("#menu-navbar-btn").click(function () {
+    mobileNavToggle();
+  });
+
+  // open catalog
+  $("#menu-toc-btn").click(function () {
+    $(".side-catalog").toggleClass("open");
+  });
+
+  // set theme icon in menu
+  function setThemeIcon(newTheme) {
+    const icons = {
+      light: '"\\f185"',
+      dark: '"\\f186"',
+      sepia: '"\\f0f4"',
+    };
+    $("#menu-theme-btn").append(
+      "<style>.icon-theme:before{content:" + icons[newTheme] + "}</style>"
+    );
+  }
+
+  function toggleTheme() {
+    const themes = ["light", "dark", "sepia"];
+    // get current theme
+    const currentTheme = window.__theme;
+    const currentIndex = themes.indexOf(currentTheme);
+    // set next theme
+    const nextIndex = (currentIndex + 1) % themes.length;
+    const nextTheme = themes[nextIndex];
+    window.__setPreferredTheme(nextTheme);
+    setThemeIcon(nextTheme);
+  }
+
+  // change theme
+  $("#menu-theme-btn").click(function () {
+    toggleTheme();
+  });
+</script>
+
+
+    <div class="main-container">
+      <!-- Navigation -->
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top invert">
+
+  <div class="container-fluid">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header page-scroll">
+      <!-- navbar toggle for old mobile menu button (by Hux) -->
+      <!-- <button type="button" class="navbar-toggle">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button> -->
+      <a class="navbar-brand" href="/">$ cd /home/</a>
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div id="huxblog_navbar">
+      <div class="navbar-collapse">
+        <ul class="nav navbar-nav navbar-right">
+          
+          <li>
+            
+            <a href="/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-home fa-lg faa-wrench"></i>
+              
+              Home
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-user fa-lg faa-wrench"></i>
+              
+              profile
+            </a>
+            
+            <ul class="sub-menu">
+              
+              <li>
+                <a href="/about/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                About
+                </a>
+              </li>
+              
+              <li>
+                <a href="/projects/" class="faa-parent animated-hover">
+                <i class=" fa-lg faa-wrench"></i>
+                Projects
+                </a>
+              </li>
+              
+            </ul>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/archive/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-folder fa-lg faa-wrench"></i>
+              
+              Archive
+            </a>
+            
+          </li>
+          
+          <li>
+            
+            <a href="/links/" class="faa-parent animated-hover">
+            
+              
+              <i class="fas fa-link fa-lg faa-wrench"></i>
+              
+              Links
+            </a>
+            
+          </li>
+          
+
+          <li>
+            <a id="search-btn" class="faa-parent animated-hover">
+              <i class="fas fa-search fa-lg faa-wrench"></i> Search
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- /.navbar-collapse -->
+  </div>
+  <!-- /.container -->
+</nav>
+
+<!-- Old Mobile Navbar Script (By Hux) -->
+<!-- <script>
+  // Drop Bootstarp low-performance Navbar
+  // Use customize navbar with high-quality material design animation
+  // in high-perf jank-free CSS3 implementation
+  var $body   = document.body;
+  var $toggle = document.querySelector(".navbar-toggle");
+  var $navbar = document.querySelector("#huxblog_navbar");
+  var $collapse = document.querySelector(".navbar-collapse");
+
+  var __HuxNav__ = {
+    close: function() {
+      $navbar.className = " ";
+      // wait until animation end.
+      setTimeout(function() {
+        // prevent frequently toggle
+        if($navbar.className.indexOf("in") < 0) {
+          $collapse.style.height = "0px"
+        }
+      },400)
+    },
+    open: function() {
+      $collapse.style.height = "auto"
+      $navbar.className += " in";
+    }
+  }
+
+  // Bind Event
+  $toggle.addEventListener("click", function(e) {
+    if ($navbar.className.indexOf("in") > 0) {
+      __HuxNav__.close()
+    } else {
+      __HuxNav__.open()
+    }
+  })
+
+  /**
+    * Since Fastclick is used to delegate "touchstart" globally
+    * to hack 300ms delay in iOS by performing a fake "click",
+    * Using "e.stopPropagation" to stop "touchstart" event from
+    * $toggle/$collapse will break global delegation.
+    *
+    * Instead, we use a "e.target" filter to prevent handler
+    * added to document close HuxNav.
+    *
+    * Also, we use "click" instead of "touchstart" as compromise
+    */
+  document.addEventListener("click", function(e){
+    if(e.target == $toggle) return;
+    if(e.target.className == "icon-bar") return;
+    __HuxNav__.close();
+  })
+</script> -->
+
+
+      <!-- Image to hack wechat -->
+<!-- <img src="/img/in-post/2022-09-10/header.jpg" width="0" height="0"> -->
+
+<!-- Reading progress bar: fills as the reader scrolls through the post -->
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
+
+<!-- Post Header -->
+
+
+<style type="text/css">
+  header.intro-header{
+    position: relative;
+    background-image: url('/img/in-post/2022-09-10/header.jpg');
+    background: ;
+  }
+
+  
+</style>
+
+
+
+
+
+
+
+<header class="intro-header style-text" >
+
+  <div class="header-mask"></div>
+  
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <div class="post-heading">
+          <div class="tags">
+            
+            <a class="tag" href="/archive/?tag=Pondering" title="Pondering">Pondering</a>
+            
+          </div>
+          <h1>Iteration</h1>
+          
+          <h2 class="subheading">End Of My Esports Journey</h2>
+          
+          <span class="meta">Posted by Capyhax on September 10, 2022 &middot; 6 min read</span>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Post Content -->
+<article>
+  <div class="container">
+    <div class="row">
+      <!-- Post Container -->
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 post-container">
+        <!-- Multi-Lingual -->
+        
+
+        <h2 id="monologue">Monologue</h2>
+
+<p>I wrote this so I can fully conclude my esports/gaming career, leaving no room for any regrets. A story about how it started, what my ambitions were back then, and how it all ended. Was it worth it? Did I waste my time? And if granted the opportunity to go back to the past, will I change anything? I often ask these questions every night and up until now it still lingers inside my head.</p>
+
+<p><img src="/img/in-post/2022-09-10/header.jpg" alt="Iteration" /></p>
+
+<h2 id="elementary">Elementary</h2>
+
+<p>It started way back when I was a kid, 5th grade at around the age of 11 to 12 years old. I first played DOTA when a friend invited me, we used to go to internet cafes in the evening after school ends. It was fun for a little while but gaming didn’t really piqued my interests, not until I found out about League of Legends a month later. A time where I was just a kid playing games, not thinking about any problems in the world.</p>
+
+<p><img src="/img/in-post/2022-09-10/Image2.jpg" alt="Kid" /></p>
+
+<h2 id="middle-school">Middle School</h2>
+
+<p>At school, I often struggle on subjects that doesn’t immediately appeal to me. Unlike studying, I find myself drawn to the competitive side of League of Legends, since the thrill of the game far outweighs the boring lectures they teach at school. This lack of engagement in my academics led to a decline in my motivation to study, and I’ve started to skip classes to pursue my passion for esports.</p>
+
+<p><img src="/img/in-post/2022-09-10/Image3.jpg" alt="Teen" /></p>
+
+<p>I was invited to join <strong>Paradigm</strong>, an unofficial League of Legends team built by a group of college students to compete in the Acadarena LCL (League of Legends Collegiate League). At that time I was still in Junior High, they met me at a local tournament near our University where I excelled in every game playing as a support player. Being the youngest in the team and having the most potential, they vouched for me and taught me how to see and play League at its peak competitive level. I respected them not just as teammates but also as true brothers.</p>
+
+<p><img src="/img/in-post/2022-09-10/Image4.jpg" alt="Wargods1" /> 
+<img src="/img/in-post/2022-09-10/Image5.jpg" alt="Wargods2" /></p>
+
+<p>We won the <strong>LCL (2017) Summer Split Metro East Qualifiers</strong> and placed <strong>1st</strong> on the <strong>13th of November 2017</strong>. This earned us a spot at the Nationals, where we compete against other Regional Champions. However, we were not fortunate enough to win a single game. Determined to try again, we won <strong>1st</strong> place in the <strong>LCL (2018) Spring Split Metro East Qualifiers</strong> on the <strong>14th of May 2018</strong>. We then went on to placed <strong>5th</strong> out of <strong>16</strong> teams at the <strong>League of Legends (2018) Collegiate League Summer Split</strong> on <strong>June 6, 2018</strong>.</p>
+
+<p><img src="/img/in-post/2022-09-10/Image6.jpg" alt="LeagueProfile1" /></p>
+
+<h2 id="senior-high-school">Senior High School</h2>
+
+<p>As the years went by, some of the original team members pursued their own paths, focused on their studies as most of them were graduating college students. With the majority of the team gone, Kuya Alex, one of my closest teammate passed down the torch to me so that I can continue his legacy as the new midlaner of of the team (Paradigm). He taught me the things I should know about midlane and I’ve won several tournaments because of it. This reignited my passion for the game and I continued to try to be the best at my craft.</p>
+
+<p><img src="/img/in-post/2022-09-10/Image7.jpg" alt="2ndTeam" /> 
+<img src="/img/in-post/2022-09-10/Image8.jpg" alt="3rdTeam" /></p>
+
+<h2 id="college">College</h2>
+
+<p>Around 2020 all of the original members of the team already graduated, and Paradigm remained an unofficial team for our university. Determined to carry on their legacy, I gathered passionate students at our university to help me start a newly formed group and established an organization under the name <strong>“Paradigm Esports”</strong>. Fortunately, the Dean was impressed by our past accomplishments and provided an endorsement letter on <strong>October 1st 2020</strong>. (Thank You Doc Vin!)</p>
+
+<p>In our very first tournament, the new team I formed secured an impressive <strong>2nd place</strong> at <strong>Aces: Campus Open</strong> on <strong>December 5th, 2020</strong>. We were defeated by <strong>LG Hydra</strong>, the reigning Acadarena champions for two consecutive splits. On the <strong>21st of February 2021</strong>, we wrote a letter of officialization to the Office of the University President to solidfy our organization’s proposal. Despite my new team’s consistent practice, we did not reach our full potential due to me fulfulling multiple roles within the organization, both as an esports player and the organization’s president that attends several multiple meetings. I’ve realized the need for me to step down from one position to effectively manage my responsibilities. It was a hard and tough choice, but after for at least a year of leading the organziation, I chose to step down on my role as the organization’s president.</p>
+
+<p><img src="/img/in-post/2022-09-10/Image9.jpg" alt="AACampusOpen" /></p>
+
+<p>Unlike last year’s endevours, I now have the time to practice and lead the team. I made a promise to myself that regardless of the outcome of this year’s tournament, it would be my last time participating then I’ll quit playing League of Legends. The reason for this is the amounting responsibilities within my life, my academics and future aspirations are at risk if I continue to play. I’ve been playing the game for so long hoping to become a pro esports player, but in reality, I don’t have a future in this game. Even if I become a pro player, that path is not sustainable. I now also realize the sacrifices my seniors made to maintain the team back then. I thought that it would be easy, I was wrong. My new team’s journey ain’t all sunshines and rainbows, we often fought one another, arguing with each other because of simple mistakes. This might sound bad but this exchange of harsh words turned out to be a blessing in disguise. We grew closer to each other, sharing our personal struggles, academic problems, our future plans and personal dreams. This strengthened our team and it became a key factor in our success.</p>
+
+<p><img src="/img/in-post/2022-09-10/Image10.jpg" alt="LeagueProfile2" /></p>
+
+<p>After years of participating in AcadArena’s tournaments, from the League of Legends Collegiate League’s Regional Qualifiers and National Qualifiers, and lastly the Alliance Games. I’ve finally fulfilled and achieved my team’s goal of becoming the AcadArena Leauge of Legends Champions.</p>
+
+<p><img src="/img/in-post/2022-09-10/FinalImg.jpg" alt="Verendus" /></p>
+
+<h2 id="end">End</h2>
+
+<p>As I reflect on my journey, I find solace in knowing that every victory and defeat has shaped me into the person I am today. The only regret that I have is that I focused soley on winning. If I was given an opportunity to change the past, will I go back? Yes, but not to change anything that had happened, but to cherish all the moments, memories and brotherhood I had with my team.</p>
+
+<hr />
+
+<h2 id="article">Article</h2>
+
+<p><a href="https://esports.inquirer.net/30487/neu-paradigm-beats-upd-oblation-at-alliance-games-league-of-legends-finals">NEU Paradigm Beats UPD Oblation at Alliance Games League of Legends Finals</a></p>
+
+
+        <hr style="visibility: hidden;">
+        <ul class="pager">
+          
+
+          
+          <li class="next">
+            <a
+              href="/2023/11/01/Huntress-CTF-2023/"
+              data-toggle="tooltip"
+              data-placement="top"
+              title="Huntress CTF 2023"
+            >
+              Next<br>
+              <span>Huntress CTF 2023</span>
+            </a>
+          </li>
+          
+        </ul>
+        <hr style="visibility: hidden;">
+
+        <section class="author-profile">
+  <div class="info">
+    <div class="avatar">
+      <img src="/img/Main-CapyhaxLogo.jpg" />
+    </div>
+    <h1>Capyhax</h1>
+  </div>
+</section>
+
+
+        
+      </div>
+
+      <!-- Side Catalog Container -->
+      
+        <!-- Side Catalog Container -->
+<div class="col-lg-2 col-lg-offset-0 sidebar-container catalog-container">
+  <div class="side-catalog">
+    <hr class="hidden-sm hidden-xs" />
+    <h5>
+      <a class="catalog-toggle" href="#">CATALOG</a>
+    </h5>
+    <ul class="catalog-body"></ul>
+  </div>
+</div><link href="https://cdn.jsdelivr.net/npm/tocbot@4.10.0/dist/tocbot.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript">
+  function generateCatalog(selector) {
+    // links page
+    if ("post" == "links") {
+      _containerSelector = "div.link-list";
+    }
+    // interop with multilangual
+    else {
+      if ("" == "true") {
+        _containerSelector = "div.post-container.active";
+      } else {
+        _containerSelector = "div.post-container";
+      }
+    }
+
+    tocbot.init({
+      // Where to render the table of contents.
+      tocSelector: selector,
+      // Where to grab the headings to build the table of contents.
+      contentSelector: _containerSelector,
+      // Which headings to grab inside of the contentSelector element.
+      headingSelector: "h2, h3, h4, h5, h6",
+    });
+    return true;
+  }
+
+  generateCatalog(".catalog-body");
+
+  // toggle side catalog
+  $(".catalog-toggle").click(function (e) {
+    e.preventDefault();
+    $(".side-catalog").toggleClass("fold");
+  });
+</script>
+
+      
+    </div>
+  </div>
+</article>
+
+<script>
+  // Reading progress bar: 0% at the top of the page, 100% when the end of the post is on screen
+  (function () {
+    var bar = document.getElementById("reading-progress-bar");
+    var post = document.querySelector(".post-container");
+    if (!bar || !post) return;
+    var waiting = false;
+
+    function update() {
+      waiting = false;
+      var scrolled = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var postEnd = post.getBoundingClientRect().bottom + scrolled;
+      var distance = postEnd - window.innerHeight;
+      var progress = distance > 0 ? scrolled / distance : 1;
+      progress = Math.max(0, Math.min(1, progress));
+      bar.style.transform = "scaleX(" + progress + ")";
+    }
+
+    function schedule() {
+      if (waiting) return;
+      waiting = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    update();
+  })();
+</script>
+
+<!-- add support for mathjax by voleking-->
+
+
+<!-- support for chart and mermaid -->
+
+
+
+
+<!-- support for enhancement emoji -->
+
+
+
+  <!-- anchor.js: http://bryanbraun.github.io/anchorjs/ -->
+<script>
+  anchors.options = {
+    visible: "always",
+    placement: "right",
+    icon: "#",
+  };
+  anchors
+    .add()
+    .remove(".intro-header h1")
+    .remove(".subheading")
+    .remove(".sidebar-container h5");
+</script>
+<style>
+  /* place left on bigger screen */
+  @media all and (min-width: 800px) {
+    .anchorjs-link {
+      position: absolute;
+      left: -0.75em;
+      font-size: 1.1em;
+      margin-top: -0.1em;
+    }
+  }
+</style>
+
+
+
+
+
+      <!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <!-- SNS Link -->
+        <!-- 
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+ -->
+        <p class="copyright" style="margin-left: -6%;">
+          &copy; <a href="https://github.com/capy-hax" target="_blank">Capyhax</a> 2024-Present
+          <br>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- add dark / light mode switcher -->
+<!-- dark / light detection, borrowed from gridsome.org -->
+<script>
+  (function () {
+    window.__onThemeChange = function () {};
+    function setTheme(newTheme) {
+      window.__theme = newTheme;
+      preferredTheme = newTheme;
+      document.body.setAttribute("data-theme", newTheme);
+      window.__onThemeChange(newTheme);
+      setThemeIcon(newTheme);
+    }
+
+    var preferredTheme;
+    try {
+      preferredTheme = localStorage.getItem("theme");
+    } catch (err) {}
+
+    window.__setPreferredTheme = function (newTheme) {
+      setTheme(newTheme);
+      try {
+        localStorage.setItem("theme", newTheme);
+      } catch (err) {}
+    };
+
+    var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    darkQuery.addListener(function (e) {
+      window.__setPreferredTheme(e.matches ? "dark" : "light");
+    });
+
+    setTheme(preferredTheme || (darkQuery.matches ? "dark" : "light"));
+  })();
+</script>
+<!-- Theme JavaScript -->
+<script src="/js/gungnir/gungnir.min.js"></script>
+
+
+<!-- Service Worker -->
+
+<script src="/js/gungnir/sw-registration.js"></script>
+<script src="/js/gungnir/snackbar.js"></script>
+
+
+
+
+
+
+<!--fastClick.js -->
+<script>
+  var $nav = document.querySelector("nav");
+  if($nav) FastClick.attach($nav);
+</script>
+
+
+<!-- Google Analytics -->
+
+
+
+<!-- Baidu Tongji -->
+
+
+
+<!-- Multi-Lingual -->
+
+
+    </div>
+
+    <!-- modify styles of navbar on mobile -->
+    <div class="mobile-nav">
+  <div class="mobile-menu-avatar">
+    <div class="avatar-container">
+      <img src="/img/header-avatar.jpg">
+    </div>
+  </div>
+
+  <p class="mobile-menu-heading"><a href="https://www.google.com/">Meow?</a></p>
+
+  
+
+
+<div class="list-inline text-center">
+
+  
+  <a target="_blank" href="https://github.com/capy-hax">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-github-alt fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+  <a target="_blank" href="https://www.linkedin.com/in/maclteration">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <a target="_blank" href="/feed.xml">
+    <span class="fa-stack fa-lg">
+      <i class="fas fa-circle fa-stack-2x"></i>
+      <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+    </span>
+  </a>
+  
+</div>
+
+  <ul>
+    
+    <li>
+      
+      <a href="/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-home fa-lg faa-wrench"></i>
+        
+        Home
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-user fa-lg faa-wrench"></i>
+        
+        profile
+      </a>
+
+      
+      <ul class="sub-menu">
+        
+        <li>
+          <a href="/about/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          About
+          </a>
+        </li>
+        
+        <li>
+          <a href="/projects/" class="faa-parent animated-hover">
+          <i class=" fa-lg faa-wrench"></i>
+          Projects
+          </a>
+        </li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      
+      <a href="/archive/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-folder fa-lg faa-wrench"></i>
+        
+        Archive
+      </a>
+
+      
+    </li>
+    
+    <li>
+      
+      <a href="/links/" class="faa-parent animated-hover">
+      
+        
+        <i class="fas fa-link fa-lg faa-wrench"></i>
+        
+        Links
+      </a>
+
+      
+    </li>
+    
+
+    <li>
+      <a id="mobile-search-btn" class="faa-parent animated-hover">
+        <i class="fas fa-search fa-lg faa-wrench"></i> Search
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+    <!-- support search -->
+    <div id="search" class="search-page">
+  <i class="search-close fas fa-chevron-down"></i>
+  <p class="search-title text-center"></p>
+
+  <div class="input">
+    <input
+      id="search-input"
+      type="text"
+      class="search-field"
+      placeholder="Just search ..."
+      style="background-color: transparent"
+    />
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+<script>
+  // simple-jekyll-search.js
+  SimpleJekyllSearch({
+    searchInput: document.getElementById("search-input"),
+    resultsContainer: document.getElementById("search-results"),
+    json: "/search.json",
+    searchResultTemplate:
+      '<li class="result-item item"><a href="{url}" title="{desc}"><div class="result-item-title">{title}</div><div class="result-item-subtitle">{subtitle}</div></a></li>',
+    noResultsText:
+      '<li class="result-item item"><div class="result-item-title">No Results</div></li>',
+    limit: 20,
+    fuzzy: false,
+  });
+
+  function autoFocus() {
+    setTimeout(function () {
+      document.querySelector(".search-page input").focus();
+    }, 400);
+  }
+
+  // open search page
+  $("#search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // open search page (mobile)
+  $("#mobile-search-btn").click(function () {
+    $(".search-page").toggleClass("open");
+    autoFocus();
+  });
+
+  // close search page
+  $(".search-close").click(function () {
+    $(".search-page").toggleClass("open");
+  });
+</script>
+
+
+  <!-- Migrate from head to bottom, no longer block render and still work -->
+  </body>
+</html>
